@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập GDKT &amp; PL 11 (Bài 1–7) · 73 Câu Hỏi Đa Phong Cách</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --app-bg: #f4f6fb;
+      --app-surface: #ffffff;
+      --app-ink: #0f172a;
+      --app-muted: #475569;
+      --app-border: #e2e8f0;
+      --app-primary: #4f46e5;
+      --app-primary-hover: #4338ca;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-ink: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-ink: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--app-bg);
+      color: var(--app-ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--app-border);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; color: #0f172a; }
+    .brand-sub { font-size: 12px; color: #64748b; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #fff;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-ghost {
+      background: transparent;
+      color: #475569;
+    }
+    .btn-ghost:hover { background: #e2e8f0; color: #0f172a; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Progress & Filter Strip */
+    .control-panel {
+      background: #fff;
+      border: 1px solid var(--app-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .tab-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 12.5px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .mini-chip.active {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #a5b4fc;
+    }
+
+    /* Resume Banner */
+    .resume-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #eff6ff, #f5f3ff);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    /* Question Navigator Grid */
+    .nav-grid-wrap {
+      background: #fff;
+      border: 1px solid var(--app-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .nav-dot {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.14s;
+      position: relative;
+    }
+    .nav-dot:hover { border-color: #6366f1; transform: translateY(-1px); }
+    .nav-dot.current {
+      outline: 2.5px solid #4f46e5;
+      outline-offset: 1px;
+      z-index: 2;
+    }
+    .nav-dot.st-right { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .nav-dot.st-wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .nav-dot.st-partial { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .nav-dot.st-answered { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+
+    /* ============================================================
+       73-QUESTION DYNAMIC STYLE ENGINE
+       ============================================================ */
+    .q-stage {
+      border-radius: 20px;
+      padding: 24px;
+      background: var(--q-card);
+      color: var(--q-ink);
+      font-family: var(--q-font);
+      position: relative;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+    }
+    @media (max-width: 600px) {
+      .q-stage { padding: 18px 14px; }
+    }
+
+    /* 9 Card Frame Architectures */
+    .frame-glass {
+      border: 1px solid var(--q-border);
+      box-shadow: 0 14px 34px -10px var(--q-shadow), inset 0 1px 0 rgba(255,255,255,0.45);
+      background: linear-gradient(160deg, var(--q-card) 0%, var(--q-bg) 100%);
+    }
+    .frame-brutal {
+      border: 2.5px solid var(--q-ink);
+      border-radius: 12px;
+      box-shadow: 7px 7px 0px var(--q-accent);
+    }
+    .frame-editorial {
+      border: 1px solid var(--q-border);
+      border-top: 5px double var(--q-accent);
+      border-bottom: 3px solid var(--q-accent);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px -12px var(--q-shadow);
+    }
+    .frame-ribbon {
+      border: 1px solid var(--q-border);
+      border-left: 8px solid var(--q-accent);
+      border-radius: 16px;
+      box-shadow: 0 10px 26px -10px var(--q-shadow);
+    }
+    .frame-notebook {
+      border: 1.5px solid var(--q-border);
+      border-radius: 14px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        var(--q-grid) 31px,
+        var(--q-grid) 32px
+      );
+      box-shadow: 0 10px 28px -12px var(--q-shadow);
+    }
+    .frame-dotgrid {
+      border: 1.5px solid var(--q-accent);
+      border-radius: 18px;
+      background-image: radial-gradient(var(--q-grid) 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      box-shadow: 0 12px 28px -10px var(--q-shadow);
+    }
+    .frame-banner {
+      border: 1px solid var(--q-border);
+      border-radius: 18px;
+      padding-top: 0;
+      box-shadow: 0 12px 30px -10px var(--q-shadow);
+    }
+    .frame-banner .q-banner-bar {
+      display: flex;
+      margin: 0 -24px 18px;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, var(--q-accent), var(--q-accent2));
+      color: var(--q-on-accent);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 600px) {
+      .frame-banner .q-banner-bar { margin: 0 -14px 16px; padding: 10px 14px; }
+    }
+    .frame-ticket {
+      border: 2px dashed var(--q-accent);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px -10px var(--q-shadow);
+    }
+    .frame-hud {
+      border: 1.5px solid var(--q-accent);
+      border-radius: 10px;
+      box-shadow: 0 0 0 3px var(--q-accent-soft), 0 14px 32px -12px var(--q-shadow);
+    }
+    .frame-hud::before, .frame-hud::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--q-accent);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .frame-hud::before { top: 8px; left: 8px; border-width: 3px 0 0 3px; }
+    .frame-hud::after { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+
+    /* Question Header Meta */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-num-badge {
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+      letter-spacing: 0.02em;
+    }
+    .hl-bracket .q-num-badge {
+      border-radius: 4px;
+      font-family: ui-monospace, Menlo, monospace;
+      background: transparent;
+      color: var(--q-accent);
+      border: 1.5px solid var(--q-accent);
+    }
+    .hl-stamp .q-num-badge {
+      border-radius: 8px;
+      border: 2px dashed var(--q-on-accent);
+      transform: rotate(-1.5deg);
+    }
+    .hl-solid .q-num-badge {
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--q-ink);
+    }
+    .hl-glow .q-num-badge {
+      background: linear-gradient(135deg, var(--q-accent), var(--q-accent2));
+      box-shadow: 0 4px 14px var(--q-shadow);
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--q-accent-soft);
+      color: var(--q-accent);
+      border: 1px solid var(--q-border);
+    }
+    .q-style-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--q-muted);
+      background: var(--q-bg);
+      border: 1px solid var(--q-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Question Text & 7 Keyword Highlight Styles */
+    .q-stem {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.62;
+      margin: 0 0 20px;
+      color: var(--q-ink);
+    }
+    @media (max-width: 600px) {
+      .q-stem { font-size: 16.5px; }
+    }
+    .q-context {
+      background: var(--q-bg);
+      border: 1px solid var(--q-border);
+      border-left: 4px solid var(--q-accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--q-ink);
+    }
+    .q-context-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--q-accent);
+      margin-bottom: 6px;
+    }
+
+    /* Keyword highlight variations */
+    .kw { font-weight: inherit; }
+    .hl-marker .kw {
+      background: linear-gradient(180deg, transparent 55%, var(--q-accent-soft) 55%);
+      padding: 0 3px;
+      border-radius: 3px;
+      color: var(--q-ink);
+      font-weight: 800;
+    }
+    .hl-pill .kw {
+      background: var(--q-accent-soft);
+      color: var(--q-accent);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .hl-solid .kw {
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+      padding: 0px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .hl-bracket .kw {
+      color: var(--q-accent);
+      font-weight: 800;
+      border-bottom: 2px dotted var(--q-accent);
+    }
+    .hl-stamp .kw {
+      border: 1.5px solid var(--q-accent);
+      padding: 0 5px;
+      border-radius: 6px;
+      color: var(--q-accent);
+      font-weight: 700;
+    }
+    .hl-underline .kw {
+      text-decoration: underline;
+      text-decoration-color: var(--q-accent);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      font-weight: 800;
+    }
+    .hl-glow .kw {
+      color: var(--q-accent);
+      text-shadow: 0 0 12px var(--q-accent-soft);
+      font-weight: 800;
+    }
+
+    /* ============================================================
+       8 OPTION INTERACTION & LAYOUT STYLES
+       ============================================================ */
+    .options-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-grid2 .options-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .opt-grid2 .options-wrap { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--q-opt-bg);
+      color: var(--q-ink);
+      border: 1.5px solid var(--q-border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.5;
+      transition: all 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--q-accent);
+      background: var(--q-accent-soft);
+      transform: translateY(-1px);
+    }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--q-accent-soft);
+      color: var(--q-accent);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      transition: all 0.16s ease;
+      margin-top: 1px;
+    }
+    .opt-text { flex: 1; min-width: 0; }
+
+    /* Variant: Grid 2x2 with watermark */
+    .opt-grid2 .opt-btn {
+      padding: 16px;
+      min-height: 82px;
+      flex-direction: column;
+      gap: 8px;
+      border-radius: 16px;
+    }
+    .opt-grid2 .opt-btn::after {
+      content: attr(data-letter);
+      position: absolute;
+      right: 10px;
+      bottom: -8px;
+      font-size: 54px;
+      font-weight: 900;
+      color: var(--q-accent);
+      opacity: 0.08;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* Variant: Radio circles */
+    .opt-radio .opt-letter {
+      border-radius: 999px;
+      border: 2px solid var(--q-accent);
+      background: transparent;
+    }
+    .opt-radio .opt-btn:hover:not(:disabled) .opt-letter {
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+    }
+
+    /* Variant: Pill */
+    .opt-pill .opt-btn {
+      border-radius: 999px;
+      padding: 12px 20px;
+      align-items: center;
+    }
+    .opt-pill .opt-letter {
+      border-radius: 999px;
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+    }
+
+    /* Variant: Neo-brutal */
+    .opt-brutal .opt-btn {
+      border: 2px solid var(--q-ink);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--q-accent);
+    }
+    .opt-brutal .opt-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--q-accent);
+    }
+    .opt-brutal .opt-letter {
+      border: 1.5px solid var(--q-ink);
+      border-radius: 6px;
+    }
+
+    /* Variant: Keycap */
+    .opt-keycap .opt-letter {
+      font-family: ui-monospace, Menlo, monospace;
+      border: 1.5px solid var(--q-accent);
+      border-bottom-width: 4px;
+      background: var(--q-card);
+      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+    }
+
+    /* Variant: Split Strip */
+    .opt-strip .opt-btn {
+      padding: 0;
+      align-items: stretch;
+      gap: 0;
+    }
+    .opt-strip .opt-letter {
+      width: 44px;
+      height: auto;
+      min-height: 48px;
+      border-radius: 0;
+      margin-top: 0;
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+      font-size: 15px;
+    }
+    .opt-strip .opt-text {
+      padding: 13px 15px;
+    }
+
+    /* Variant: Minimal editorial underline */
+    .opt-minimal .opt-btn {
+      border: none;
+      border-bottom: 1.5px solid var(--q-border);
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      padding: 13px 10px;
+    }
+    .opt-minimal .opt-btn:hover:not(:disabled) {
+      background: var(--q-accent-soft);
+      padding-left: 16px;
+    }
+
+    /* Variant: Floating Bubble */
+    .opt-bubble .opt-btn {
+      border-radius: 18px;
+      box-shadow: 0 4px 14px -4px var(--q-shadow);
+      border-color: transparent;
+    }
+    .opt-bubble .opt-letter {
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      box-shadow: inset 0 0 0 2px var(--q-accent);
+    }
+
+    /* Selected / Correct / Wrong States (High Contrast, works on both Light & Dark cards!) */
+    .opt-btn.is-selected {
+      border-color: var(--q-accent) !important;
+      background: var(--q-accent-soft) !important;
+      box-shadow: 0 0 0 2px var(--q-accent) !important;
+    }
+    .opt-btn.is-correct {
+      border-color: #10b981 !important;
+      background: #ecfdf5 !important;
+      color: #064e3b !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35) !important;
+    }
+    .opt-btn.is-correct .opt-letter {
+      background: #10b981 !important;
+      color: #ffffff !important;
+      border-color: #059669 !important;
+    }
+    .opt-btn.is-wrong {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3) !important;
+    }
+    .opt-btn.is-wrong .opt-letter {
+      background: #ef4444 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+    .opt-btn.is-dim { opacity: 0.62; }
+
+    /* True/False Statements */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tf-row {
+      background: var(--q-opt-bg);
+      border: 1.5px solid var(--q-border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      transition: all 0.16s;
+    }
+    .tf-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tf-statement {
+      flex: 1;
+      min-width: 220px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--q-ink);
+    }
+    .tf-label {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+      font-weight: 800;
+      font-size: 12px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .tf-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tf-choice {
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--q-border);
+      background: var(--q-card);
+      color: var(--q-ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tf-choice:hover:not(:disabled) {
+      border-color: var(--q-accent);
+      background: var(--q-accent-soft);
+    }
+    .tf-choice.chosen {
+      background: var(--q-accent);
+      color: var(--q-on-accent);
+      border-color: var(--q-accent);
+    }
+    .tf-choice.tf-ok {
+      background: #10b981 !important;
+      color: #fff !important;
+      border-color: #059669 !important;
+    }
+    .tf-choice.tf-bad {
+      background: #ef4444 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .tf-explain {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .tf-explain.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .tf-explain.bad { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Feedback / Explanation Box */
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 15px 17px;
+      font-family: 'Inter', system-ui, sans-serif;
+      animation: fadeSlide 0.22s ease;
+    }
+    .feedback-box.ok {
+      background: #ecfdf5;
+      border: 1.5px solid #34d399;
+      color: #064e3b;
+    }
+    .feedback-box.bad {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #7f1d1d;
+    }
+    .feedback-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .feedback-text {
+      font-size: 13.8px;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Footer Nav */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.35);
+    }
+    .hidden { display: none !important; }
+
+    /* Exam Header Bar */
+    .exam-bar {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 24px -8px rgba(49, 46, 129, 0.4);
+    }
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 26px;
+      border: 6px solid #4f46e5;
+      background: #eef2ff;
+      color: #312e81;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP STICKY BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">11</div>
+        <div>
+          <div class="brand-title">Ôn Tập GDKT &amp; PL 11</div>
+          <div class="brand-sub" id="topStats">Bài 1–7 · 73 câu hỏi · 73 phong cách riêng</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-secondary" id="btnModePractice" onclick="switchToPractice()" style="display:none;">
+          ← Quay lại ôn tập
+        </button>
+        <button class="btn btn-primary" id="btnStartExam" onclick="openExamModal()">
+          📝 Làm bài thử (20 câu · 10đ)
+        </button>
+        <button class="btn btn-secondary" onclick="openHistoryModal()">
+          📊 Lịch sử
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PRACTICE VIEW -->
+    <section id="practiceView">
+      <div id="resumeBanner" class="resume-banner hidden">
+        <div id="resumeText"></div>
+        <div class="pill-group">
+          <button class="btn btn-primary" style="padding:6px 12px;font-size:12px;" onclick="resumeLastQuestion()">Tiếp tục ngay</button>
+          <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px;" onclick="dismissResume()">Ẩn</button>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="tab-strip" id="lessonTabs"></div>
+        <div class="sub-controls">
+          <div class="pill-group" id="statusFilters"></div>
+          <div class="pill-group">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:600;color:#334155;">
+              <input type="checkbox" id="chkShuffle" onchange="toggleShuffle()" />
+              Trộn A/B/C/D
+            </label>
+            <button class="mini-chip" id="btnToggleGrid" onclick="toggleNavGrid()">📋 Bảng câu hỏi</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="navGridWrap" class="nav-grid-wrap hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569;">
+          <strong>Chọn nhanh câu hỏi (<span id="navCount">0</span> câu đang lọc)</strong>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <span>🟢 Đúng</span>
+            <span>🔴 Sai</span>
+            <span>🟡 Đúng 1 phần (Đ/S)</span>
+            <span>⚪ Chưa làm</span>
+          </div>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+
+      <div id="practiceStage"></div>
+
+      <div class="q-footer">
+        <button class="btn btn-secondary" id="btnPrev" onclick="stepPractice(-1)">← Câu trước</button>
+        <div style="font-size:13px;font-weight:700;color:#475569;" id="practiceCounter">Câu 1 / 73</div>
+        <button class="btn btn-primary" id="btnNext" onclick="stepPractice(1)">Câu tiếp theo →</button>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:11.5px;color:#94a3b8;">
+        Mẹo: Dùng phím mũi tên <strong>← / →</strong> để chuyển câu, phím <strong>A / B / C / D</strong> (hoặc 1–4) để chọn đáp án nhanh. Tiến độ tự động lưu.
+      </div>
+    </section>
+
+    <!-- EXAM VIEW -->
+    <section id="examView" class="hidden">
+      <div class="exam-bar">
+        <div>
+          <div style="font-weight:800;font-size:16px;" id="examTitle">Bài thi thử 20 câu (0.5 điểm/câu)</div>
+          <div style="font-size:12.5px;opacity:0.88;" id="examSub">Đã trả lời: 0 / 20 câu · Tổng điểm tối đa: 10.0</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="background:rgba(255,255,255,0.16);padding:6px 12px;border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;" id="examTimer">⏱ 00:00</div>
+          <button class="btn" style="background:#10b981;color:#fff;" id="btnSubmitExam" onclick="submitExam()">✅ Nộp bài</button>
+          <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;" onclick="confirmExitExam()">Thoát</button>
+        </div>
+      </div>
+
+      <div id="examActiveArea">
+        <div class="nav-grid-wrap" style="margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:700;color:#475569;">Danh sách 20 câu bài thử (xanh dương = đã chọn):</div>
+          <div class="nav-grid" id="examNavGrid"></div>
+        </div>
+        <div id="examStage"></div>
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="btnExamPrev" onclick="stepExam(-1)">← Câu trước</button>
+          <div style="font-size:13px;font-weight:700;color:#475569;" id="examCounter">Câu 1 / 20</div>
+          <button class="btn btn-primary" id="btnExamNext" onclick="stepExam(1)">Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <div id="examResultArea" class="hidden"></div>
+    </section>
+  </main>
+
+  <!-- EXAM START MODAL -->
+  <div id="examModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeExamModal()">
+    <div class="modal-card" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:19px;font-weight:800;">📝 Làm Bài Thử (20 câu · 10 điểm)</h2>
+        <button class="btn btn-ghost" onclick="closeExamModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13.5px;color:#475569;">
+        Hệ thống sẽ chọn ngẫu nhiên <strong>20 câu hỏi</strong> trải đều từ Bài 1 đến Bài 7 (mỗi câu <strong>0.5 điểm</strong>, tổng 10 điểm), tự động trộn đáp án và lưu kết quả vào lịch sử.
+      </p>
+      <div id="resumeExamBox" class="hidden" style="background:#eef2ff;border:1px solid #a5b4fc;border-radius:12px;padding:12px;margin-bottom:14px;">
+        <div style="font-weight:700;font-size:13.5px;color:#312e81;margin-bottom:6px;">📌 Bạn đang có 1 bài thi thử làm dở!</div>
+        <button class="btn btn-primary" style="width:100%;" onclick="resumeSavedExam()">Tiếp tục bài thi đang dở</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" style="padding:12px 16px;justify-content:space-between;" onclick="startNewExam('mcq')">
+          <span>🎯 Đề chuẩn: 20 câu Trắc nghiệm (0.5đ/câu)</span>
+          <span>Bắt đầu →</span>
+        </button>
+        <button class="btn btn-secondary" style="padding:12px 16px;justify-content:space-between;" onclick="startNewExam('mixed')">
+          <span>🧩 Đề tổng hợp: 16 TN + 4 Đúng/Sai (0.5đ/câu)</span>
+          <span>Bắt đầu →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY & STATS MODAL -->
+  <div id="historyModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeHistoryModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:19px;font-weight:800;">📊 Lịch Sử Học &amp; Làm Bài</h2>
+        <button class="btn btn-ghost" onclick="closeHistoryModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <div id="historyContent"></div>
+    </div>
+  </div>
+
+<script>
+// ============================================================
+// 1. 73-QUESTION UNIQUE STYLE ENGINE
+// ============================================================
+const PALETTES = [
+  { name: "Indigo Ink", bg: "#f8faff", card: "#ffffff", optBg: "#ffffff", ink: "#0f172a", muted: "#475569", accent: "#4338ca", accent2: "#6366f1", accentSoft: "#eef2ff", onAccent: "#ffffff", border: "#c7d2fe", grid: "rgba(67,56,202,0.08)", shadow: "rgba(67,56,202,0.16)" },
+  { name: "Emerald Mint", bg: "#f0fdf4", card: "#ffffff", optBg: "#ffffff", ink: "#064e3b", muted: "#047857", accent: "#059669", accent2: "#10b981", accentSoft: "#d1fae5", onAccent: "#ffffff", border: "#a7f3d0", grid: "rgba(5,150,105,0.09)", shadow: "rgba(5,150,105,0.16)" },
+  { name: "Terracotta", bg: "#fff7ed", card: "#fffbf7", optBg: "#ffffff", ink: "#431407", muted: "#9a3412", accent: "#c2410c", accent2: "#ea580c", accentSoft: "#ffedd5", onAccent: "#ffffff", border: "#fed7aa", grid: "rgba(194,65,12,0.09)", shadow: "rgba(194,65,12,0.15)" },
+  { name: "Ocean Cyan", bg: "#ecfeff", card: "#ffffff", optBg: "#ffffff", ink: "#083344", muted: "#155e75", accent: "#0891b2", accent2: "#06b6d4", accentSoft: "#cffafe", onAccent: "#ffffff", border: "#a5f3fc", grid: "rgba(8,145,178,0.1)", shadow: "rgba(8,145,178,0.16)" },
+  { name: "Rose Quartz", bg: "#fff1f2", card: "#ffffff", optBg: "#ffffff", ink: "#4c0519", muted: "#9f1239", accent: "#e11d48", accent2: "#f43f5e", accentSoft: "#ffe4e6", onAccent: "#ffffff", border: "#fecdd3", grid: "rgba(225,29,72,0.08)", shadow: "rgba(225,29,72,0.16)" },
+  { name: "Midnight Neon", bg: "#0f172a", card: "#1e293b", optBg: "#0f172a", ink: "#f8fafc", muted: "#94a3b8", accent: "#38bdf8", accent2: "#818cf8", accentSoft: "rgba(56,189,248,0.16)", onAccent: "#0f172a", border: "#334155", grid: "rgba(56,189,248,0.12)", shadow: "rgba(15,23,42,0.5)" },
+  { name: "Amber Honey", bg: "#fffbeb", card: "#ffffff", optBg: "#ffffff", ink: "#451a03", muted: "#92400e", accent: "#d97706", accent2: "#f59e0b", accentSoft: "#fef3c7", onAccent: "#ffffff", border: "#fde68a", grid: "rgba(217,119,6,0.1)", shadow: "rgba(217,119,6,0.16)" },
+  { name: "Violet Studio", bg: "#f5f3ff", card: "#ffffff", optBg: "#ffffff", ink: "#2e1065", muted: "#5b21b6", accent: "#7c3aed", accent2: "#8b5cf6", accentSoft: "#ede9fe", onAccent: "#ffffff", border: "#ddd6fe", grid: "rgba(124,58,237,0.09)", shadow: "rgba(124,58,237,0.16)" },
+  { name: "Matcha Zen", bg: "#f7fee7", card: "#ffffff", optBg: "#ffffff", ink: "#1a2e05", muted: "#3f6212", accent: "#65a30d", accent2: "#84cc16", accentSoft: "#ecfccb", onAccent: "#ffffff", border: "#d9f99d", grid: "rgba(101,163,13,0.1)", shadow: "rgba(101,163,13,0.15)" },
+  { name: "Espresso Gold", bg: "#1c1917", card: "#292524", optBg: "#1c1917", ink: "#fafaf9", muted: "#a8a29e", accent: "#f59e0b", accent2: "#fbbf24", accentSoft: "rgba(245,158,11,0.17)", onAccent: "#1c1917", border: "#44403c", grid: "rgba(245,158,11,0.12)", shadow: "rgba(0,0,0,0.45)" },
+  { name: "Cerulean Sky", bg: "#f0f9ff", card: "#ffffff", optBg: "#ffffff", ink: "#0c4a6e", muted: "#0369a1", accent: "#0284c7", accent2: "#38bdf8", accentSoft: "#e0f2fe", onAccent: "#ffffff", border: "#bae6fd", grid: "rgba(2,132,199,0.09)", shadow: "rgba(2,132,199,0.15)" },
+  { name: "Berry Plum", bg: "#fdf4ff", card: "#ffffff", optBg: "#ffffff", ink: "#4a044e", muted: "#86198f", accent: "#c026d3", accent2: "#d946ef", accentSoft: "#fae8ff", onAccent: "#ffffff", border: "#f5d0fe", grid: "rgba(192,38,211,0.09)", shadow: "rgba(192,38,211,0.16)" },
+  { name: "Forest Night", bg: "#052e16", card: "#064e3b", optBg: "#052e16", ink: "#ecfdf5", muted: "#a7f3d0", accent: "#34d399", accent2: "#10b981", accentSoft: "rgba(52,211,153,0.18)", onAccent: "#052e16", border: "#047857", grid: "rgba(52,211,153,0.12)", shadow: "rgba(0,0,0,0.45)" },
+  { name: "Coral Peach", bg: "#fff7ed", card: "#ffffff", optBg: "#ffffff", ink: "#431407", muted: "#c2410c", accent: "#f97316", accent2: "#fb923c", accentSoft: "#ffedd5", onAccent: "#ffffff", border: "#fed7aa", grid: "rgba(249,115,22,0.09)", shadow: "rgba(249,115,22,0.16)" },
+  { name: "Nordic Slate", bg: "#f8fafc", card: "#ffffff", optBg: "#f8fafc", ink: "#0f172a", muted: "#475569", accent: "#2563eb", accent2: "#3b82f6", accentSoft: "#dbeafe", onAccent: "#ffffff", border: "#cbd5e1", grid: "rgba(37,99,235,0.08)", shadow: "rgba(15,23,42,0.12)" },
+  { name: "Royal Velvet", bg: "#1e1b4b", card: "#2e2968", optBg: "#1e1b4b", ink: "#eef2ff", muted: "#c7d2fe", accent: "#a78bfa", accent2: "#c084fc", accentSoft: "rgba(167,139,250,0.18)", onAccent: "#1e1b4b", border: "#4338ca", grid: "rgba(167,139,250,0.12)", shadow: "rgba(0,0,0,0.45)" },
+  { name: "Teal Lagoon", bg: "#f0fdfa", card: "#ffffff", optBg: "#ffffff", ink: "#134e4a", muted: "#0f766e", accent: "#0d9488", accent2: "#14b8a6", accentSoft: "#ccfbf1", onAccent: "#ffffff", border: "#99f6e4", grid: "rgba(13,148,136,0.1)", shadow: "rgba(13,148,136,0.15)" },
+  { name: "Crimson Press", bg: "#fafaf9", card: "#ffffff", optBg: "#ffffff", ink: "#1c1917", muted: "#57534e", accent: "#b91c1c", accent2: "#dc2626", accentSoft: "#fee2e2", onAccent: "#ffffff", border: "#e7e5e4", grid: "rgba(185,28,28,0.08)", shadow: "rgba(185,28,28,0.14)" }
+];
+
+const FONTS = [
+  { name: "Modern Sans", stack: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" },
+  { name: "Editorial Serif", stack: "Georgia, 'Cambria', 'Times New Roman', serif" },
+  { name: "Tech Mono", stack: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" },
+  { name: "Humanist", stack: "'Trebuchet MS', 'Gill Sans', 'Segoe UI', sans-serif" },
+  { name: "Book Palatino", stack: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" },
+  { name: "Rounded Display", stack: "'Helvetica Neue', 'Arial', system-ui, sans-serif" },
+  { name: "Crisp Verdana", stack: "Verdana, Geneva, Tahoma, sans-serif" }
+];
+
+const FRAMES = [
+  { cls: "frame-glass", name: "Glass" },
+  { cls: "frame-brutal", name: "Neo-Brutal" },
+  { cls: "frame-editorial", name: "Editorial" },
+  { cls: "frame-ribbon", name: "Ribbon" },
+  { cls: "frame-notebook", name: "Notebook" },
+  { cls: "frame-dotgrid", name: "Dot-Grid" },
+  { cls: "frame-banner", name: "Banner" },
+  { cls: "frame-ticket", name: "Ticket" },
+  { cls: "frame-hud", name: "Tech-HUD" }
+];
+
+const HIGHLIGHTS = [
+  { cls: "hl-marker", name: "Marker" },
+  { cls: "hl-pill", name: "Pill" },
+  { cls: "hl-solid", name: "Solid" },
+  { cls: "hl-bracket", name: "Bracket" },
+  { cls: "hl-stamp", name: "Stamp" },
+  { cls: "hl-underline", name: "Underline" },
+  { cls: "hl-glow", name: "Glow" }
+];
+
+const OPT_STYLES = [
+  { cls: "opt-grid2", name: "Grid 2×2" },
+  { cls: "opt-radio", name: "Radio" },
+  { cls: "opt-pill", name: "Pill" },
+  { cls: "opt-brutal", name: "Block" },
+  { cls: "opt-keycap", name: "Keycap" },
+  { cls: "opt-strip", name: "Split-Bar" },
+  { cls: "opt-minimal", name: "Minimal" },
+  { cls: "opt-bubble", name: "Bubble" }
+];
+
+// Deterministic coprime mapping so all 73 questions have a unique combination
+// and adjacent questions always change palette, font, frame, highlight & option layout!
+function getStyleForQuestion(qId) {
+  const idx = qId - 1;
+  const pal = PALETTES[(idx * 5) % PALETTES.length];
+  const font = FONTS[(idx * 3 + Math.floor(idx / 7)) % FONTS.length];
+  const frame = FRAMES[(idx * 4 + Math.floor(idx / 9)) % FRAMES.length];
+  const hl = HIGHLIGHTS[(idx * 2 + Math.floor(idx / 5)) % HIGHLIGHTS.length];
+  const opt = OPT_STYLES[(idx * 3 + Math.floor(idx / 8)) % OPT_STYLES.length];
+  return { pal, font, frame, hl, opt };
+}
+
+const KEYWORD_REGEX = /(cạnh tranh không lành mạnh|cạnh tranh kinh tế|Cung > Cầu|Cung < Cầu|cung – cầu|lạm phát phi mã|lạm phát vừa phải|siêu lạm phát|chỉ số giá tiêu dùng CPI|chính sách tài khóa|chính sách tiền tệ|thất nghiệp cơ cấu|thất nghiệp chu kì|thất nghiệp tự nguyện|thất nghiệp không tự nguyện|thất nghiệp|thị trường lao động|thị trường việc làm|ý tưởng kinh doanh|đạo đức kinh doanh|trách nhiệm xã hội \(CSR\)|tiêu chuẩn phát triển bền vững ESG|trí tuệ nhân tạo \(AI\)|dữ liệu lớn \(Big Data\)|dữ liệu số \(Big Data\)|thương mại điện tử|kinh tế chia sẻ|tiêu dùng xanh|Luật Cạnh tranh năm 2018|remote work|freelancer|gig economy|flash sale|Flash sale|livestream|quyền sở hữu trí tuệ|lạm phát)/gi;
+
+function highlightKeywords(text) {
+  const safe = escapeHtml(text);
+  let count = 0;
+  return safe.replace(KEYWORD_REGEX, (m) => {
+    if (count >= 3) return m;
+    count++;
+    return `<span class="kw">${m}</span>`;
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function styleVars(st) {
+  const p = st.pal;
+  return [
+    `--q-bg:${p.bg}`,
+    `--q-card:${p.card}`,
+    `--q-opt-bg:${p.optBg}`,
+    `--q-ink:${p.ink}`,
+    `--q-muted:${p.muted}`,
+    `--q-accent:${p.accent}`,
+    `--q-accent2:${p.accent2}`,
+    `--q-accent-soft:${p.accentSoft}`,
+    `--q-on-accent:${p.onAccent}`,
+    `--q-border:${p.border}`,
+    `--q-grid:${p.grid}`,
+    `--q-shadow:${p.shadow}`,
+    `--q-font:${st.font.stack}`
+  ].join(";");
+}
+
+// ============================================================
+// 2. PERSISTENT STATE (localStorage)
+// ============================================================
+const STORAGE_KEY = "ktpl11_review_state_v1";
+const LETTERS = ["A", "B", "C", "D"];
+const LESSON_TABS = [
+  { id: 0, label: "Tất cả (73)" },
+  { id: 1, label: "Bài 1: Cạnh tranh" },
+  { id: 2, label: "Bài 2: Cung – Cầu" },
+  { id: 3, label: "Bài 3: Lạm phát" },
+  { id: 4, label: "Bài 4: Thất nghiệp" },
+  { id: 5, label: "Bài 5: TT Lao động" },
+  { id: 6, label: "Bài 6–7: Kinh doanh" }
+];
+
+let state = loadState();
+let showNavGrid = false;
+let examTimerInterval = null;
+let shuffleCache = {};
+
+function defaultState() {
+  return {
+    practiceAnswers: {}, // qId -> { type:'mcq', selected:idx, isCorrect:bool } OR { type:'tf', items:{a:bool,...} }
+    lastQuestionId: 1,
+    activeLesson: 0,
+    statusFilter: "all", // all | unanswered | wrong | tf
+    shuffleOptions: false,
+    examHistory: [],
+    activeExam: null // { mode, questions:[{id, order}], answers:{}, currentIdx, startedAt, elapsedSec }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...parsed };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn("Could not save state", e);
+  }
+}
+
+// ============================================================
+// 3. PRACTICE MODE LOGIC
+// ============================================================
+function getQuestionStatus(q) {
+  const ans = state.practiceAnswers[q.id];
+  if (!ans) return "unanswered";
+  if (q.type === "mcq") {
+    return ans.isCorrect ? "right" : "wrong";
+  } else {
+    const keys = Object.keys(ans.items || {});
+    if (keys.length === 0) return "unanswered";
+    let rightCount = 0;
+    q.items.forEach(it => {
+      if (ans.items[it.label] === it.answer) rightCount++;
+    });
+    if (keys.length < 4) return "partial";
+    if (rightCount === 4) return "right";
+    if (rightCount === 0) return "wrong";
+    return "partial";
+  }
+}
+
+function getFilteredQuestions() {
+  return QUESTIONS_DATA.filter(q => {
+    if (state.activeLesson !== 0 && q.lesson !== state.activeLesson) return false;
+    if (state.statusFilter === "tf" && q.type !== "tf") return false;
+    if (state.statusFilter === "unanswered") {
+      const st = getQuestionStatus(q);
+      return st === "unanswered" || st === "partial";
+    }
+    if (state.statusFilter === "wrong") {
+      const st = getQuestionStatus(q);
+      return st === "wrong" || st === "partial";
+    }
+    return true;
+  });
+}
+
+function getOptionOrder(qId, forceShuffle = false) {
+  if (!forceShuffle && !state.shuffleOptions) return [0, 1, 2, 3];
+  const key = `${qId}_${forceShuffle ? "ex" : "pr"}`;
+  if (!shuffleCache[key]) {
+    const arr = [0, 1, 2, 3];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    shuffleCache[key] = arr;
+  }
+  return shuffleCache[key];
+}
+
+function updateTopStats() {
+  let done = 0, right = 0;
+  QUESTIONS_DATA.forEach(q => {
+    const st = getQuestionStatus(q);
+    if (st === "right") { done++; right++; }
+    else if (st === "wrong" || st === "partial") { done++; }
+  });
+  const pct = done ? Math.round((right / done) * 100) : 0;
+  document.getElementById("topStats").textContent =
+    `Đã ôn ${done}/${QUESTIONS_DATA.length} câu · Đúng ${pct}% · ${state.examHistory.length} bài thi thử`;
+}
+
+function renderFilters() {
+  const tabsEl = document.getElementById("lessonTabs");
+  tabsEl.innerHTML = LESSON_TABS.map(t => {
+    const count = t.id === 0 ? QUESTIONS_DATA.length : QUESTIONS_DATA.filter(q => q.lesson === t.id).length;
+    const label = t.id === 0 ? `Tất cả (${count})` : `${t.label} (${count})`;
+    return `<button class="tab-btn ${state.activeLesson === t.id ? "active" : ""}" onclick="setLesson(${t.id})">${label}</button>`;
+  }).join("");
+
+  const wrongCount = QUESTIONS_DATA.filter(q => {
+    const s = getQuestionStatus(q);
+    return s === "wrong" || s === "partial";
+  }).length;
+  const filters = [
+    { id: "all", label: "Tất cả" },
+    { id: "unanswered", label: "Chưa làm" },
+    { id: "wrong", label: `Câu sai (${wrongCount})` },
+    { id: "tf", label: "Chỉ Đúng/Sai (11)" }
+  ];
+  document.getElementById("statusFilters").innerHTML = filters.map(f =>
+    `<button class="mini-chip ${state.statusFilter === f.id ? "active" : ""}" onclick="setStatusFilter('${f.id}')">${f.label}</button>`
+  ).join("");
+  document.getElementById("chkShuffle").checked = state.shuffleOptions;
+}
+
+function setLesson(id) {
+  state.activeLesson = id;
+  const list = getFilteredQuestions();
+  if (list.length && !list.some(q => q.id === state.lastQuestionId)) {
+    state.lastQuestionId = list[0].id;
+  }
+  saveState();
+  renderPractice();
+}
+
+function setStatusFilter(f) {
+  state.statusFilter = f;
+  const list = getFilteredQuestions();
+  if (list.length && !list.some(q => q.id === state.lastQuestionId)) {
+    state.lastQuestionId = list[0].id;
+  }
+  saveState();
+  renderPractice();
+}
+
+function toggleShuffle() {
+  state.shuffleOptions = document.getElementById("chkShuffle").checked;
+  shuffleCache = {};
+  saveState();
+  renderPractice();
+}
+
+function toggleNavGrid() {
+  showNavGrid = !showNavGrid;
+  document.getElementById("navGridWrap").classList.toggle("hidden", !showNavGrid);
+  document.getElementById("btnToggleGrid").classList.toggle("active", showNavGrid);
+  if (showNavGrid) renderNavGrid();
+}
+
+function renderNavGrid() {
+  const list = getFilteredQuestions();
+  document.getElementById("navCount").textContent = list.length;
+  document.getElementById("navGrid").innerHTML = list.map(q => {
+    const st = getQuestionStatus(q);
+    const cls = st === "right" ? "st-right" : st === "wrong" ? "st-wrong" : st === "partial" ? "st-partial" : "";
+    const cur = q.id === state.lastQuestionId ? "current" : "";
+    return `<button class="nav-dot ${cls} ${cur}" title="Câu ${q.id} (${q.type === 'tf' ? 'Đ/S' : 'TN'})" onclick="jumpToPractice(${q.id})">${q.id}</button>`;
+  }).join("");
+}
+
+function jumpToPractice(qId) {
+  state.lastQuestionId = qId;
+  saveState();
+  renderPractice();
+}
+
+function stepPractice(delta) {
+  const list = getFilteredQuestions();
+  if (!list.length) return;
+  let idx = list.findIndex(q => q.id === state.lastQuestionId);
+  if (idx === -1) idx = 0;
+  idx = Math.max(0, Math.min(list.length - 1, idx + delta));
+  state.lastQuestionId = list[idx].id;
+  saveState();
+  renderPractice();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderQuestionCard(q, opts) {
+  // opts: { mode: 'practice' | 'exam', displayNum, totalNum, optionOrder, answerData, onSelectMcq, onSelectTf, onRetry }
+  const st = getStyleForQuestion(q.id);
+  const isBanner = st.frame.cls === "frame-banner";
+  const stageClasses = `q-stage ${st.frame.cls} ${st.hl.cls} ${st.opt.cls}`;
+  const styleLabel = `🎨 Style #${q.id} · ${st.pal.name} · ${st.font.name} · ${st.frame.name}`;
+  const typeLabel = q.type === "tf" ? "Đúng / Sai (4 ý)" : `Trắc nghiệm · ${q.level}`;
+
+  const headerHtml = isBanner
+    ? `<div class="q-banner-bar">
+         <div class="q-badges">
+           <span style="font-weight:900;font-size:14px;">CÂU ${opts.displayNum}${opts.mode === 'exam' ? '/20' : ''}</span>
+           <span style="font-size:12px;opacity:0.92;background:rgba(255,255,255,0.2);padding:2px 9px;border-radius:999px;">${escapeHtml(q.lessonTitle)}</span>
+           <span style="font-size:12px;opacity:0.9;">${typeLabel}</span>
+         </div>
+         <span style="font-size:11px;opacity:0.9;font-family:Inter,sans-serif;">${styleLabel}</span>
+       </div>`
+    : `<div class="q-meta">
+         <div class="q-badges">
+           <span class="q-num-badge">${st.hl.cls === 'hl-bracket' ? `[CÂU ${String(opts.displayNum).padStart(2,'0')}]` : `Câu ${opts.displayNum}`}</span>
+           <span class="q-tag">${escapeHtml(q.lessonTitle)}</span>
+           <span class="q-tag">${typeLabel}</span>
+         </div>
+         <span class="q-style-pill">${styleLabel}</span>
+       </div>`;
+
+  let bodyHtml = "";
+
+  if (q.type === "mcq") {
+    const order = opts.optionOrder || [0, 1, 2, 3];
+    const ans = opts.answerData; // { selected: origIdx, isCorrect } or undefined
+    const showFeedback = opts.mode === "practice" && ans !== undefined;
+
+    bodyHtml += `<h2 class="q-stem">${highlightKeywords(q.question)}</h2>`;
+    bodyHtml += `<div class="options-wrap">`;
+    order.forEach((origIdx, displayPos) => {
+      const letter = LETTERS[displayPos];
+      let cls = "opt-btn";
+      if (showFeedback) {
+        if (origIdx === q.answer) cls += " is-correct";
+        else if (origIdx === ans.selected) cls += " is-wrong";
+        else cls += " is-dim";
+      } else if (opts.mode === "exam" && ans && ans.selected === origIdx) {
+        cls += " is-selected";
+      }
+      const disabledAttr = showFeedback ? "disabled" : "";
+      bodyHtml += `
+        <button class="${cls}" data-letter="${letter}" ${disabledAttr} onclick="${opts.onSelectMcq}(${q.id}, ${origIdx})">
+          <span class="opt-letter">${letter}</span>
+          <span class="opt-text">${escapeHtml(q.options[origIdx])}</span>
+        </button>`;
+    });
+    bodyHtml += `</div>`;
+
+    if (showFeedback) {
+      const correctDisplayPos = order.indexOf(q.answer);
+      const correctLetter = LETTERS[correctDisplayPos];
+      bodyHtml += `
+        <div class="feedback-box ${ans.isCorrect ? "ok" : "bad"}">
+          <div class="feedback-title">
+            <span>${ans.isCorrect ? "✅ Chính xác! Tuyệt vời!" : `❌ Chưa đúng — Đáp án đúng là ${correctLetter}`}</span>
+            <button class="mini-chip" onclick="${opts.onRetry}(${q.id})">↻ Làm lại câu này</button>
+          </div>
+          <div class="feedback-text">
+            <strong>Giải thích:</strong> ${escapeHtml(q.explain)}
+          </div>
+        </div>`;
+    }
+  } else {
+    // True / False (4 statements)
+    const ansItems = (opts.answerData && opts.answerData.items) || {};
+    bodyHtml += `
+      <div class="q-context">
+        <div class="q-context-title">📖 Đọc thông tin sau</div>
+        <div>${highlightKeywords(q.context)}</div>
+      </div>
+      <div class="tf-list">`;
+
+    q.items.forEach(it => {
+      const picked = ansItems[it.label]; // true | false | undefined
+      const hasPicked = picked !== undefined;
+      const isRight = hasPicked && picked === it.answer;
+      const showFb = opts.mode === "practice" && hasPicked;
+
+      let trueCls = "tf-choice";
+      let falseCls = "tf-choice";
+      if (showFb) {
+        if (it.answer === true) trueCls += " tf-ok";
+        else if (picked === true) trueCls += " tf-bad";
+        if (it.answer === false) falseCls += " tf-ok";
+        else if (picked === false) falseCls += " tf-bad";
+      } else if (opts.mode === "exam" && hasPicked) {
+        if (picked === true) trueCls += " chosen";
+        if (picked === false) falseCls += " chosen";
+      }
+
+      bodyHtml += `
+        <div class="tf-row">
+          <div class="tf-row-top">
+            <div class="tf-statement">
+              <span class="tf-label">${it.label}</span>${escapeHtml(it.text)}
+            </div>
+            <div class="tf-btns">
+              <button class="${trueCls}" ${showFb ? "disabled" : ""} onclick="${opts.onSelectTf}(${q.id}, '${it.label}', true)">Đúng</button>
+              <button class="${falseCls}" ${showFb ? "disabled" : ""} onclick="${opts.onSelectTf}(${q.id}, '${it.label}', false)">Sai</button>
+            </div>
+          </div>
+          ${showFb ? `
+            <div class="tf-explain ${isRight ? "ok" : "bad"}">
+              <strong>${isRight ? "✅ Chính xác!" : `❌ Chưa đúng (Đáp án: ${it.answer ? "Đúng" : "Sai"})`}</strong> — ${escapeHtml(it.explain)}
+            </div>` : ""}
+        </div>`;
+    });
+
+    bodyHtml += `</div>`;
+
+    if (opts.mode === "practice" && Object.keys(ansItems).length === 4) {
+      const rightCnt = q.items.filter(it => ansItems[it.label] === it.answer).length;
+      bodyHtml += `
+        <div class="feedback-box ${rightCnt === 4 ? "ok" : "bad"}" style="margin-top:14px;">
+          <div class="feedback-title">
+            <span>${rightCnt === 4 ? "🎉 Hoàn hảo! Bạn đúng cả 4/4 ý!" : `📌 Bạn đúng ${rightCnt}/4 ý câu Đúng/Sai này`}</span>
+            <button class="mini-chip" onclick="${opts.onRetry}(${q.id})">↻ Làm lại cả 4 ý</button>
+          </div>
+        </div>`;
+    }
+  }
+
+  return `<article class="${stageClasses}" style="${styleVars(st)}">${headerHtml}${bodyHtml}</article>`;
+}
+
+function renderPractice() {
+  updateTopStats();
+  renderFilters();
+  const list = getFilteredQuestions();
+  const stage = document.getElementById("practiceStage");
+  const counter = document.getElementById("practiceCounter");
+
+  if (!list.length) {
+    stage.innerHTML = `
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:36px 20px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">🎉</div>
+        <div style="font-weight:800;font-size:16px;margin-bottom:6px;">Không có câu hỏi nào khớp bộ lọc này!</div>
+        <div style="font-size:13.5px;color:#64748b;margin-bottom:14px;">Bạn đã hoàn thành hết hoặc không có câu sai trong mục này.</div>
+        <button class="btn btn-primary" onclick="setStatusFilter('all')">Xem tất cả câu hỏi</button>
+      </div>`;
+    counter.textContent = "0 / 0";
+    document.getElementById("btnPrev").disabled = true;
+    document.getElementById("btnNext").disabled = true;
+    if (showNavGrid) renderNavGrid();
+    return;
+  }
+
+  let idx = list.findIndex(q => q.id === state.lastQuestionId);
+  if (idx === -1) {
+    idx = 0;
+    state.lastQuestionId = list[0].id;
+    saveState();
+  }
+  const q = list[idx];
+  stage.innerHTML = renderQuestionCard(q, {
+    mode: "practice",
+    displayNum: q.id,
+    totalNum: list.length,
+    optionOrder: getOptionOrder(q.id, false),
+    answerData: state.practiceAnswers[q.id],
+    onSelectMcq: "answerPracticeMcq",
+    onSelectTf: "answerPracticeTf",
+    onRetry: "retryPracticeQuestion"
+  });
+
+  counter.textContent = `Câu ${q.id} (Vị trí ${idx + 1} / ${list.length})`;
+  document.getElementById("btnPrev").disabled = idx === 0;
+  document.getElementById("btnNext").disabled = idx === list.length - 1;
+  if (showNavGrid) renderNavGrid();
+}
+
+function answerPracticeMcq(qId, origIdx) {
+  const q = QUESTIONS_DATA.find(x => x.id === qId);
+  if (!q) return;
+  state.practiceAnswers[qId] = {
+    type: "mcq",
+    selected: origIdx,
+    isCorrect: origIdx === q.answer,
+    ts: Date.now()
+  };
+  saveState();
+  renderPractice();
+}
+
+function answerPracticeTf(qId, label, val) {
+  const prev = state.practiceAnswers[qId] || { type: "tf", items: {} };
+  prev.items[label] = val;
+  prev.ts = Date.now();
+  state.practiceAnswers[qId] = prev;
+  saveState();
+  renderPractice();
+}
+
+function retryPracticeQuestion(qId) {
+  delete state.practiceAnswers[qId];
+  delete shuffleCache[`${qId}_pr`];
+  saveState();
+  renderPractice();
+}
+
+function checkResumeBanner() {
+  const doneCount = Object.keys(state.practiceAnswers).length;
+  if (doneCount > 0) {
+    const banner = document.getElementById("resumeBanner");
+    document.getElementById("resumeText").innerHTML =
+      `👋 <strong>Chào mừng bạn quay lại!</strong> Hệ thống đã lưu tiến độ <strong>${doneCount}/${QUESTIONS_DATA.length} câu</strong>. Lần trước bạn dừng ở <strong>Câu ${state.lastQuestionId}</strong>.`;
+    banner.classList.remove("hidden");
+  }
+}
+function resumeLastQuestion() {
+  state.activeLesson = 0;
+  state.statusFilter = "all";
+  saveState();
+  dismissResume();
+  renderPractice();
+}
+function dismissResume() {
+  document.getElementById("resumeBanner").classList.add("hidden");
+}
+
+// ============================================================
+// 4. MOCK EXAM MODE (20 QUESTIONS · 0.5 PTS EACH = 10 PTS)
+// ============================================================
+function openExamModal() {
+  const box = document.getElementById("resumeExamBox");
+  box.classList.toggle("hidden", !state.activeExam);
+  document.getElementById("examModal").classList.remove("hidden");
+}
+function closeExamModal() {
+  document.getElementById("examModal").classList.add("hidden");
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function sampleBalancedQuestions(mode) {
+  const mcqs = QUESTIONS_DATA.filter(q => q.type === "mcq");
+  const tfs = QUESTIONS_DATA.filter(q => q.type === "tf");
+
+  let picked = [];
+  if (mode === "mcq") {
+    // Pick ~3-4 per lesson across 6 lesson groups -> 20 MCQs
+    const byLesson = [1, 2, 3, 4, 5, 6].map(l => shuffleArr(mcqs.filter(q => q.lesson === l)));
+    const quotas = [3, 3, 3, 3, 4, 4]; // sum = 20
+    byLesson.forEach((pool, i) => picked.push(...pool.slice(0, quotas[i])));
+    picked = shuffleArr(picked);
+  } else {
+    // 16 MCQs + 4 Đ/S = 20 questions (0.5 pts each = 10 pts)
+    const byLesson = [1, 2, 3, 4, 5, 6].map(l => shuffleArr(mcqs.filter(q => q.lesson === l)));
+    const quotas = [2, 3, 3, 2, 3, 3]; // sum = 16
+    byLesson.forEach((pool, i) => picked.push(...pool.slice(0, quotas[i])));
+    const pickedTfs = shuffleArr(tfs).slice(0, 4);
+    picked = [...shuffleArr(picked), ...pickedTfs];
+  }
+
+  return picked.map(q => ({
+    id: q.id,
+    order: q.type === "mcq" ? shuffleArr([0, 1, 2, 3]) : null
+  }));
+}
+
+function startNewExam(mode) {
+  closeExamModal();
+  const examQuestions = sampleBalancedQuestions(mode);
+  state.activeExam = {
+    mode,
+    questions: examQuestions,
+    answers: {},
+    currentIdx: 0,
+    elapsedSec: 0,
+    startedAt: Date.now()
+  };
+  saveState();
+  enterExamView();
+}
+
+function resumeSavedExam() {
+  closeExamModal();
+  if (!state.activeExam) return;
+  enterExamView();
+}
+
+function enterExamView() {
+  document.getElementById("practiceView").classList.add("hidden");
+  document.getElementById("examView").classList.remove("hidden");
+  document.getElementById("examActiveArea").classList.remove("hidden");
+  document.getElementById("examResultArea").classList.add("hidden");
+  document.getElementById("btnSubmitExam").classList.remove("hidden");
+  document.getElementById("btnModePractice").style.display = "inline-flex";
+  document.getElementById("btnStartExam").style.display = "none";
+
+  startExamTimer();
+  renderExam();
+}
+
+function switchToPractice() {
+  stopExamTimer();
+  document.getElementById("examView").classList.add("hidden");
+  document.getElementById("practiceView").classList.remove("hidden");
+  document.getElementById("btnModePractice").style.display = "none";
+  document.getElementById("btnStartExam").style.display = "inline-flex";
+  renderPractice();
+}
+
+function confirmExitExam() {
+  if (state.activeExam) {
+    saveState();
+  }
+  switchToPractice();
+}
+
+function startExamTimer() {
+  stopExamTimer();
+  updateTimerDisplay();
+  examTimerInterval = setInterval(() => {
+    if (!state.activeExam) return;
+    state.activeExam.elapsedSec = (state.activeExam.elapsedSec || 0) + 1;
+    updateTimerDisplay();
+    if (state.activeExam.elapsedSec % 5 === 0) saveState();
+  }, 1000);
+}
+function stopExamTimer() {
+  if (examTimerInterval) {
+    clearInterval(examTimerInterval);
+    examTimerInterval = null;
+  }
+}
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+function updateTimerDisplay() {
+  const sec = state.activeExam ? (state.activeExam.elapsedSec || 0) : 0;
+  document.getElementById("examTimer").textContent = `⏱ ${formatTime(sec)}`;
+}
+
+function isExamItemAnswered(eq) {
+  const ans = state.activeExam.answers[eq.id];
+  if (!ans) return false;
+  const q = QUESTIONS_DATA.find(x => x.id === eq.id);
+  if (q.type === "mcq") return ans.selected !== undefined;
+  return Object.keys(ans.items || {}).length === 4;
+}
+
+function renderExam() {
+  const ex = state.activeExam;
+  if (!ex) return;
+  const answeredCount = ex.questions.filter(isExamItemAnswered).length;
+  document.getElementById("examTitle").textContent =
+    ex.mode === "mcq" ? "Bài thi thử: 20 câu Trắc nghiệm (0.5đ/câu)" : "Bài thi thử Tổng hợp: 16 TN + 4 Đúng/Sai (0.5đ/câu)";
+  document.getElementById("examSub").textContent =
+    `Đã hoàn thành: ${answeredCount} / 20 câu · Tổng điểm tối đa: 10.0 điểm`;
+
+  document.getElementById("examNavGrid").innerHTML = ex.questions.map((eq, i) => {
+    const done = isExamItemAnswered(eq);
+    const cur = i === ex.currentIdx ? "current" : "";
+    return `<button class="nav-dot ${done ? "st-answered" : ""} ${cur}" onclick="jumpExam(${i})">${i + 1}</button>`;
+  }).join("");
+
+  const eq = ex.questions[ex.currentIdx];
+  const q = QUESTIONS_DATA.find(x => x.id === eq.id);
+  document.getElementById("examStage").innerHTML = renderQuestionCard(q, {
+    mode: "exam",
+    displayNum: ex.currentIdx + 1,
+    totalNum: 20,
+    optionOrder: eq.order,
+    answerData: ex.answers[q.id],
+    onSelectMcq: "answerExamMcq",
+    onSelectTf: "answerExamTf",
+    onRetry: "noop"
+  });
+
+  document.getElementById("examCounter").textContent = `Câu ${ex.currentIdx + 1} / 20`;
+  document.getElementById("btnExamPrev").disabled = ex.currentIdx === 0;
+  document.getElementById("btnExamNext").disabled = ex.currentIdx === 19;
+}
+
+function jumpExam(i) {
+  state.activeExam.currentIdx = i;
+  saveState();
+  renderExam();
+}
+function stepExam(delta) {
+  state.activeExam.currentIdx = Math.max(0, Math.min(19, state.activeExam.currentIdx + delta));
+  saveState();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function answerExamMcq(qId, origIdx) {
+  state.activeExam.answers[qId] = { type: "mcq", selected: origIdx };
+  saveState();
+  renderExam();
+}
+function answerExamTf(qId, label, val) {
+  const prev = state.activeExam.answers[qId] || { type: "tf", items: {} };
+  prev.items[label] = val;
+  state.activeExam.answers[qId] = prev;
+  saveState();
+  renderExam();
+}
+function noop() {}
+
+let lastExamResult = null;
+let examReviewFilter = "all";
+
+function submitExam() {
+  const ex = state.activeExam;
+  if (!ex) return;
+  const answeredCount = ex.questions.filter(isExamItemAnswered).length;
+  if (answeredCount < 20) {
+    if (!confirm(`Bạn mới hoàn thành ${answeredCount}/20 câu. Bạn có chắc muốn nộp bài ngay không?`)) {
+      return;
+    }
+  }
+  stopExamTimer();
+
+  let totalScore = 0;
+  let fullRight = 0;
+  const details = ex.questions.map((eq, idx) => {
+    const q = QUESTIONS_DATA.find(x => x.id === eq.id);
+    const ans = ex.answers[q.id];
+    let earned = 0;
+    let isFullRight = false;
+    if (q.type === "mcq") {
+      if (ans && ans.selected === q.answer) {
+        earned = 0.5;
+        isFullRight = true;
+      }
+    } else {
+      const items = (ans && ans.items) || {};
+      let okItems = 0;
+      q.items.forEach(it => {
+        if (items[it.label] === it.answer) okItems++;
+      });
+      earned = okItems * 0.125;
+      if (okItems === 4) isFullRight = true;
+    }
+    totalScore += earned;
+    if (isFullRight) fullRight++;
+    return { idx: idx + 1, q, order: eq.order, ans, earned, isFullRight };
+  });
+
+  const roundedScore = Math.round(totalScore * 100) / 100;
+  const record = {
+    id: Date.now(),
+    date: new Date().toLocaleString("vi-VN"),
+    mode: ex.mode,
+    score: roundedScore,
+    fullRight,
+    total: 20,
+    durationSec: ex.elapsedSec || 0
+  };
+  state.examHistory.unshift(record);
+  if (state.examHistory.length > 30) state.examHistory.pop();
+  state.activeExam = null;
+  saveState();
+  updateTopStats();
+
+  lastExamResult = { record, details };
+  examReviewFilter = "all";
+  renderExamResult();
+}
+
+function setExamReviewFilter(f) {
+  examReviewFilter = f;
+  renderExamResult();
+}
+
+function renderExamResult() {
+  const { record, details } = lastExamResult;
+  document.getElementById("examActiveArea").classList.add("hidden");
+  document.getElementById("btnSubmitExam").classList.add("hidden");
+  const area = document.getElementById("examResultArea");
+  area.classList.remove("hidden");
+
+  const grade =
+    record.score >= 9 ? "🏆 Xuất sắc!" :
+    record.score >= 8 ? "🌟 Giỏi!" :
+    record.score >= 6.5 ? "👍 Khá tốt!" :
+    record.score >= 5 ? "📘 Đạt yêu cầu!" : "💪 Cần ôn thêm nhé!";
+
+  const shown = examReviewFilter === "wrong" ? details.filter(d => !d.isFullRight) : details;
+
+  area.innerHTML = `
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;text-align:center;margin-bottom:18px;box-shadow:0 6px 20px -8px rgba(15,23,42,0.08);">
+      <div class="score-ring">${record.score.toFixed(record.score % 1 === 0 ? 1 : 2)}</div>
+      <h2 style="margin:12px 0 4px;font-size:22px;font-weight:900;">${grade}</h2>
+      <p style="margin:0 0 16px;color:#475569;font-size:14px;">
+        Đúng trọn vẹn <strong>${record.fullRight}/20 câu</strong> · Điểm: <strong>${record.score} / 10</strong> · Thời gian: <strong>${formatTime(record.durationSec)}</strong>
+      </p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openExamModal()">🔄 Làm đề mới (20 câu)</button>
+        <button class="btn btn-secondary" onclick="switchToPractice()">📚 Về chế độ ôn tập</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <strong style="font-size:15px;">Chi tiết đáp án &amp; giải thích (${shown.length} câu)</strong>
+      <div class="pill-group">
+        <button class="mini-chip ${examReviewFilter === 'all' ? 'active' : ''}" onclick="setExamReviewFilter('all')">Tất cả (20)</button>
+        <button class="mini-chip ${examReviewFilter === 'wrong' ? 'active' : ''}" onclick="setExamReviewFilter('wrong')">Chỉ câu sai / chưa trọn (${details.filter(d => !d.isFullRight).length})</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      ${shown.map(d => renderExamReviewItem(d)).join("")}
+    </div>
+  `;
+}
+
+function renderExamReviewItem(d) {
+  const q = d.q;
+  const badgeColor = d.isFullRight ? "#059669" : "#dc2626";
+  const badgeBg = d.isFullRight ? "#ecfdf5" : "#fef2f2";
+  if (q.type === "mcq") {
+    const pickedText = d.ans && d.ans.selected !== undefined ? escapeHtml(q.options[d.ans.selected]) : "<em>(Chưa chọn)</em>";
+    const rightText = escapeHtml(q.options[q.answer]);
+    return `
+      <div style="background:#fff;border:1.5px solid ${d.isFullRight ? '#a7f3d0' : '#fecaca'};border-radius:14px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="font-weight:800;font-size:13px;color:${badgeColor};background:${badgeBg};padding:3px 10px;border-radius:999px;">
+            Câu ${d.idx} · ${d.isFullRight ? "+0.5đ (Đúng)" : "0đ (Sai)"}
+          </span>
+          <span style="font-size:12px;color:#64748b;">${escapeHtml(q.lessonTitle)}</span>
+        </div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:10px;">${escapeHtml(q.question)}</div>
+        <div style="font-size:13.5px;margin-bottom:6px;">
+          <strong>Bạn chọn:</strong> <span style="color:${d.isFullRight ? '#059669' : '#dc2626'};">${pickedText}</span>
+        </div>
+        ${!d.isFullRight ? `<div style="font-size:13.5px;margin-bottom:8px;"><strong>Đáp án đúng:</strong> <span style="color:#059669;font-weight:700;">${rightText}</span></div>` : ""}
+        <div style="background:#f8fafc;border-left:3px solid #6366f1;padding:9px 12px;border-radius:8px;font-size:13px;color:#334155;">
+          <strong>Giải thích:</strong> ${escapeHtml(q.explain)}
+        </div>
+      </div>`;
+  } else {
+    const items = (d.ans && d.ans.items) || {};
+    return `
+      <div style="background:#fff;border:1.5px solid ${d.isFullRight ? '#a7f3d0' : '#fde68a'};border-radius:14px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="font-weight:800;font-size:13px;color:${badgeColor};background:${badgeBg};padding:3px 10px;border-radius:999px;">
+            Câu ${d.idx} (Đúng/Sai) · +${d.earned}đ / 0.5đ
+          </span>
+          <span style="font-size:12px;color:#64748b;">${escapeHtml(q.lessonTitle)}</span>
+        </div>
+        <div style="font-size:13.5px;color:#334155;background:#f8fafc;padding:10px 12px;border-radius:10px;margin-bottom:10px;">${escapeHtml(q.context)}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${q.items.map(it => {
+            const p = items[it.label];
+            const ok = p === it.answer;
+            const pTxt = p === undefined ? "Chưa chọn" : (p ? "Đúng" : "Sai");
+            return `
+              <div style="padding:8px 10px;border-radius:10px;background:${ok ? '#ecfdf5' : '#fef2f2'};border:1px solid ${ok ? '#a7f3d0' : '#fecaca'};font-size:13px;">
+                <div><strong>${it.label})</strong> ${escapeHtml(it.text)}</div>
+                <div style="margin-top:4px;">Bạn chọn: <strong>${pTxt}</strong> · Đáp án: <strong>${it.answer ? "Đúng" : "Sai"}</strong></div>
+                <div style="margin-top:3px;color:#334155;"><em>${escapeHtml(it.explain)}</em></div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
+}
+
+// ============================================================
+// 5. HISTORY & STATS MODAL
+// ============================================================
+function openHistoryModal() {
+  const el = document.getElementById("historyContent");
+  let totalDone = 0, totalRight = 0, totalWrong = 0;
+  const lessonStats = [1, 2, 3, 4, 5, 6].map(l => {
+    const qs = QUESTIONS_DATA.filter(q => q.lesson === l);
+    let done = 0, right = 0;
+    qs.forEach(q => {
+      const st = getQuestionStatus(q);
+      if (st === "right") { done++; right++; totalDone++; totalRight++; }
+      else if (st === "wrong" || st === "partial") { done++; totalDone++; totalWrong++; }
+    });
+    return { lesson: l, title: LESSON_TABS.find(t => t.id === l).label, total: qs.length, done, right };
+  });
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:22px;font-weight:900;color:#4f46e5;">${totalDone}/${QUESTIONS_DATA.length}</div>
+        <div style="font-size:12px;color:#64748b;">Câu đã ôn</div>
+      </div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:22px;font-weight:900;color:#059669;">${totalRight}</div>
+        <div style="font-size:12px;color:#047857;">Đúng trọn vẹn</div>
+      </div>
+      <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:22px;font-weight:900;color:#dc2626;">${totalWrong}</div>
+        <div style="font-size:12px;color:#b91c1c;">Cần ôn lại</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Tiến độ theo từng bài</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${lessonStats.map(s => {
+          const pct = Math.round((s.done / s.total) * 100);
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px;">
+                <span style="font-weight:600;">${s.title}</span>
+                <span style="color:#475569;">${s.done}/${s.total} câu (Đúng ${s.right})</span>
+              </div>
+              <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#4f46e5,#06b6d4);border-radius:999px;"></div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Lịch sử làm bài thử 20 câu (${state.examHistory.length} lần)</div>
+      ${state.examHistory.length === 0
+        ? `<div style="font-size:13px;color:#64748b;background:#f8fafc;padding:12px;border-radius:10px;">Bạn chưa làm bài thi thử nào. Bấm nút "Làm bài thử (20 câu · 10đ)" để bắt đầu!</div>`
+        : `<div style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;">
+            ${state.examHistory.map(h => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;">
+                <div>
+                  <div style="font-weight:700;">${h.mode === 'mcq' ? '20 câu TN' : '20 câu Tổng hợp'} · ${h.fullRight}/20 câu đúng</div>
+                  <div style="font-size:11.5px;color:#64748b;">${h.date} · Thời gian ${formatTime(h.durationSec)}</div>
+                </div>
+                <div style="font-weight:900;font-size:15px;color:${h.score >= 8 ? '#059669' : h.score >= 5 ? '#4f46e5' : '#dc2626'};">
+                  ${h.score} / 10đ
+                </div>
+              </div>`).join("")}
+          </div>`
+      }
+    </div>
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #e2e8f0;">
+      <button class="btn btn-primary" onclick="closeHistoryModal();switchToPractice();setLesson(0);setStatusFilter('wrong');">
+        🎯 Ôn lại các câu sai (${totalWrong})
+      </button>
+      <button class="btn btn-danger" onclick="resetAllProgress()">
+        🗑 Xóa toàn bộ lịch sử
+      </button>
+    </div>
+  `;
+  document.getElementById("historyModal").classList.remove("hidden");
+}
+
+function closeHistoryModal() {
+  document.getElementById("historyModal").classList.add("hidden");
+}
+
+function resetAllProgress() {
+  if (!confirm("Bạn có chắc muốn xóa toàn bộ tiến độ ôn tập và lịch sử bài thi thử không?")) return;
+  state = defaultState();
+  saveState();
+  closeHistoryModal();
+  switchToPractice();
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  const inExam = !document.getElementById("examView").classList.contains("hidden");
+  if (!inExam) {
+    if (e.key === "ArrowLeft") stepPractice(-1);
+    else if (e.key === "ArrowRight") stepPractice(1);
+    else {
+      const k = e.key.toUpperCase();
+      const map = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (map[k] !== undefined) {
+        const list = getFilteredQuestions();
+        const q = list.find(x => x.id === state.lastQuestionId);
+        if (q && q.type === "mcq" && !state.practiceAnswers[q.id]) {
+          const order = getOptionOrder(q.id, false);
+          answerPracticeMcq(q.id, order[map[k]]);
+        }
+      }
+    }
+  } else if (state.activeExam) {
+    if (e.key === "ArrowLeft") stepExam(-1);
+    else if (e.key === "ArrowRight") stepExam(1);
+  }
+});
+
+// ============================================================
+// 6. EMBEDDED VERIFIED QUESTION BANK (73 QUESTIONS · BÀI 1–7)
+// ============================================================
+const QUESTIONS_DATA = [{"id": 1, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Trong nền kinh tế thị trường, sự ganh đua giữa các chủ thể kinh tế nhằm có được những ưu thế trong sản xuất, tiêu thụ hàng hoá, qua đó thu được lợi ích tối đa được gọi là gì?", "options": ["Độc quyền kinh tế.", "Cạnh tranh kinh tế.", "Hợp tác đầu tư.", "Liên minh sản xuất."], "answer": 1, "explain": "Cạnh tranh kinh tế là sự ganh đua giữa các chủ thể kinh tế nhằm giành ưu thế trong sản xuất và tiêu thụ hàng hóa, từ đó thu về lợi ích tối đa."}, {"id": 2, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Một trong những nguyên nhân khách quan dẫn đến cạnh tranh trong nền kinh tế thị trường là do sự tồn tại của nhiều chủ sở hữu với tư cách là những đơn vị kinh tế độc lập, tự do trong sản xuất, kinh doanh và có", "options": ["điều kiện sản xuất và lợi ích khác nhau.", "nguồn vốn và công nghệ giống hệt nhau.", "quy mô sản xuất và thị trường tiêu thụ chung.", "mức lợi nhuận và chi phí cố định bằng nhau."], "answer": 0, "explain": "Vì mỗi chủ thể kinh tế độc lập có điều kiện sản xuất (vốn, trình độ, công nghệ...) và lợi ích kinh tế khác nhau nên tất yếu nảy sinh cạnh tranh để giành lợi thế."}, {"id": 3, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh kinh tế số và thương mại điện tử hiện nay, hoạt động cạnh tranh giữa các doanh nghiệp ngày càng dựa trên yếu tố nào sau đây?", "options": ["Hạn chế ứng dụng công nghệ mới.", "Công nghệ, dữ liệu và trải nghiệm người tiêu dùng.", "Thu hẹp quy mô giao dịch trực tuyến.", "Cắt giảm hoàn toàn chi phí chăm sóc khách hàng."], "answer": 1, "explain": "Trong kinh tế số, lợi thế cạnh tranh không chỉ nằm ở giá cả mà ngày càng dựa mạnh vào công nghệ, khả năng phân tích dữ liệu và tối ưu trải nghiệm khách hàng."}, {"id": 4, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Hành vi nào sau đây là biểu hiện của cạnh tranh không lành mạnh trong môi trường thương mại điện tử?", "options": ["Tối ưu hóa quy trình giao hàng nhanh.", "Sử dụng dữ liệu để cá nhân hóa trải nghiệm mua sắm.", "Thuê người đánh giá ảo và quảng cáo sai sự thật.", "Áp dụng công nghệ thanh toán không tiền mặt."], "answer": 2, "explain": "Thuê đánh giá ảo (seeding giả) và quảng cáo sai sự thật là hành vi gian dối, lừa dối khách hàng, trái với nguyên tắc trung thực nên là cạnh tranh không lành mạnh."}, {"id": 5, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Việc các sàn thương mại điện tử không ngừng đầu tư thuật toán trí tuệ nhân tạo (AI) để tối ưu hóa gợi ý sản phẩm và nâng cao trải nghiệm người dùng thể hiện vai trò nào của cạnh tranh?", "options": ["Tạo môi trường thúc đẩy các chủ thể ứng dụng khoa học công nghệ vào kinh doanh.", "Xóa bỏ hoàn toàn sự chênh lệch về điều kiện sản xuất giữa các doanh nghiệp.", "Loại bỏ sự tham gia của các doanh nghiệp truyền thống khỏi thị trường.", "Hạn chế quyền tự do lựa chọn hàng hóa và dịch vụ của người tiêu dùng."], "answer": 0, "explain": "Áp lực cạnh tranh buộc các doanh nghiệp phải liên tục đổi mới, đầu tư khoa học – công nghệ (như AI) để tối ưu dịch vụ và giữ chân khách hàng."}, {"id": 6, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Hành vi kinh doanh hàng giả, xâm phạm quyền sở hữu trí tuệ trên các nền tảng số bị pháp luật nghiêm cấm và xã hội lên án vì hành vi này", "options": ["làm tăng chi phí quảng cáo của các doanh nghiệp nước ngoài.", "trái với nguyên tắc trung thực, gây thiệt hại cho doanh nghiệp khác và người tiêu dùng.", "khiến tốc độ tăng trưởng của thương mại điện tử diễn ra quá nhanh.", "buộc người tiêu dùng phải chuyển sang mua sắm tại các cửa hàng truyền thống."], "answer": 1, "explain": "Bán hàng giả và xâm phạm sở hữu trí tuệ vi phạm nguyên tắc trung thực, gây thiệt hại trực tiếp về tài chính, sức khỏe cho người tiêu dùng và uy tín của doanh nghiệp chân chính."}, {"id": 7, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Sự ra đời và phát triển mạnh mẽ của các nền tảng gọi xe công nghệ và giao đồ ăn trực tuyến đã buộc các hãng vận tải truyền thống phải nâng cấp ứng dụng đặt xe, minh bạch giá cước và cải thiện thái độ phục vụ. Điều này phản ánh tác động tích cực nào của cạnh tranh?", "options": ["Xóa bỏ hoàn toàn ranh giới giữa kinh doanh truyền thống và kinh doanh trực tuyến.", "Thúc đẩy các chủ thể đổi mới phương thức hoạt động để nâng cao năng lực thỏa mãn nhu cầu xã hội.", "Giúp các doanh nghiệp độc quyền kiểm soát toàn bộ giá cả dịch vụ trên thị trường.", "Làm giảm vai trò quản lý và điều tiết của Nhà nước đối với nền kinh tế thị trường."], "answer": 1, "explain": "Cạnh tranh lành mạnh tạo động lực buộc các hãng truyền thống tự đổi mới công nghệ, minh bạch giá và nâng cao chất lượng phục vụ, từ đó đáp ứng tốt hơn nhu cầu xã hội."}, {"id": 8, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao sự khác biệt về hạ tầng công nghệ và khả năng khai thác dữ liệu khách hàng lại trở thành nguyên nhân thúc đẩy cạnh tranh gay gắt giữa các doanh nghiệp hiện nay?", "options": ["Vì doanh nghiệp có lợi thế về công nghệ và dữ liệu sẽ tạo ra năng suất, chất lượng dịch vụ vượt trội để giành ưu thế thị trường.", "Vì pháp luật bắt buộc tất cả các doanh nghiệp phải chia sẻ miễn phí dữ liệu khách hàng cho đối thủ cạnh tranh.", "Vì các doanh nghiệp sử dụng công nghệ cao không cần phải quan tâm đến giá cả và chất lượng sản phẩm.", "Vì sự khác biệt về công nghệ làm triệt tiêu nhu cầu mua sắm của người tiêu dùng trên các nền tảng số."], "answer": 0, "explain": "Doanh nghiệp sở hữu hạ tầng công nghệ tốt và dữ liệu khách hàng sẽ dự báo chính xác nhu cầu, tối ưu chi phí và nâng cao chất lượng dịch vụ, tạo ưu thế vượt trội so với đối thủ."}, {"id": 9, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Trong môi trường thương mại điện tử, việc một số gian hàng cố tình sử dụng hình ảnh, tên gọi gần giống với các thương hiệu uy tín để bán hàng kém chất lượng không chỉ vi phạm pháp luật mà còn gây hậu quả trực tiếp nào sau đây?", "options": ["Làm giảm tốc độ truy cập internet của người tiêu dùng khi mua sắm trực tuyến.", "Làm giảm niềm tin của người tiêu dùng và tổn hại đến uy tín của doanh nghiệp chân chính.", "Khiến các sàn thương mại điện tử phải ngừng hoạt động kinh doanh vĩnh viễn.", "Buộc các doanh nghiệp lớn phải hạ giá bán sản phẩm xuống thấp hơn chi phí sản xuất."], "answer": 1, "explain": "Hành vi nhái thương hiệu gây nhầm lẫn khiến người mua mất niềm tin vào thương mại điện tử và làm ảnh hưởng trực tiếp tới uy tín, doanh thu của doanh nghiệp làm ăn chân chính."}, {"id": 10, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Khi tham gia kinh doanh trên các nền tảng số, để cạnh tranh bền vững và phù hợp với quy định của Luật Cạnh tranh năm 2018, các chủ thể kinh tế cần thực hiện giải pháp nào sau đây?", "options": ["Chi trả chi phí để hạ thấp thứ hạng tìm kiếm của các đối thủ cùng ngành.", "Thu thập trái phép bí mật kinh doanh của đối thủ để sao chép mẫu mã sản phẩm.", "Đổi mới sáng tạo, tối ưu trải nghiệm người dùng dựa trên nguyên tắc trung thực, thiện chí.", "Tung tin đồn thất thiệt nhằm gây hoang mang cho khách hàng của doanh nghiệp khác."], "answer": 2, "explain": "Cạnh tranh lành mạnh và bền vững theo Luật Cạnh tranh 2018 phải dựa trên đổi mới sáng tạo, nâng cao chất lượng và tuân thủ nguyên tắc trung thực, thiện chí."}, {"id": 11, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Trong bối cảnh kinh tế nền tảng phát triển mạnh, nhiều doanh nghiệp bán lẻ truyền thống đã chuyển đổi số, mở gian hàng trên các sàn thương mại điện tử. Để thu hút khách hàng, Công ty A đầu tư hệ thống phân tích dữ liệu lớn (Big Data) để dự báo nhu cầu thị trường, cải tiến mẫu mã và tung ra các chương trình \"Flash sale\" (giảm giá chớp nhoáng) minh bạch. Ngược lại, Công ty B lại lập hàng loạt tài khoản ảo để đặt đơn hàng giả rồi hủy đơn, đồng thời để lại bình luận tiêu cực, bịa đặt về chất lượng sản phẩm của Công ty A.", "items": [{"label": "a", "text": "Sự chuyển dịch sang kinh doanh trên các nền tảng số của các doanh nghiệp xuất phát từ việc phải cạnh tranh để tìm kiếm lợi thế và chỗ đứng trên thị trường.", "answer": true, "explain": "ĐÚNG. Áp lực cạnh tranh buộc doanh nghiệp phải chuyển đổi số, mở rộng kênh bán hàng trực tuyến để giữ thị phần và nâng cao năng lực cạnh tranh."}, {"label": "b", "text": "Việc Công ty A ứng dụng dữ liệu lớn (Big Data) để dự báo nhu cầu và cải tiến sản phẩm là biểu hiện của cạnh tranh lành mạnh, góp phần nâng cao năng lực thỏa mãn nhu cầu xã hội.", "answer": true, "explain": "ĐÚNG. Ứng dụng công nghệ (Big Data) để cải tiến sản phẩm và phục vụ khách hàng tốt hơn là biểu hiện tiêu biểu của cạnh tranh lành mạnh."}, {"label": "c", "text": "Chương trình \"Flash sale\" của Công ty A là hành vi bán phá giá nhằm loại bỏ đối thủ cạnh tranh nên cần phải bị xử phạt hành chính.", "answer": false, "explain": "SAI. \"Flash sale\" minh bạch là hình thức khuyến mãi hợp pháp nhằm kích cầu trong thời gian ngắn, không phải hành vi bán phá giá trái luật để loại bỏ đối thủ."}, {"label": "d", "text": "Hành vi đặt đơn ảo và bình luận bịa đặt của Công ty B là hành vi gièm pha, gây rối loạn hoạt động kinh doanh của doanh nghiệp khác và vi phạm Luật Cạnh tranh năm 2018.", "answer": true, "explain": "ĐÚNG. Tạo đơn giả rồi hủy và bình luận bịa đặt là hành vi cạnh tranh không lành mạnh (gièm pha, gây rối hoạt động kinh doanh của doanh nghiệp khác), bị cấm theo Luật Cạnh tranh 2018."}]}, {"id": 12, "lesson": 1, "lessonTitle": "Bài 1: Cạnh tranh trong nền kinh tế thị trường", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Xu hướng livestream bán hàng trên mạng xã hội đang tạo ra sự cạnh tranh sôi động trong lĩnh vực tiêu dùng trực tuyến. Chị M – chủ một thương hiệu mỹ phẩm nội địa – luôn công khai giấy kiểm định chất lượng, tư vấn đúng công dụng sản phẩm và đầu tư nâng cao chất lượng dịch vụ hậu mãi. Trong khi đó, một số cơ sở khác lại sử dụng hình ảnh, nhãn hiệu gần giống với thương hiệu của chị M để bán hàng kém chất lượng với giá rẻ hơn nhằm lôi kéo khách hàng.", "items": [{"label": "a", "text": "Cạnh tranh trên môi trường mạng xã hội buộc các chủ thể kinh doanh phải linh hoạt tìm kiếm phương thức tiếp cận khách hàng mới để thu được lợi ích tối đa.", "answer": true, "explain": "ĐÚNG. Livestream bán hàng là minh chứng cho việc chủ thể kinh doanh đổi mới phương thức tiếp cận khách hàng trước sức ép cạnh tranh."}, {"label": "b", "text": "Việc chị M công khai giấy kiểm định và nâng cao dịch vụ hậu mãi là giải pháp cạnh tranh lành mạnh giúp xây dựng niềm tin bền vững với người tiêu dùng.", "answer": true, "explain": "ĐÚNG. Minh bạch chất lượng, tư vấn trung thực và chăm sóc khách hàng tốt là cách cạnh tranh lành mạnh tạo uy tín lâu dài."}, {"label": "c", "text": "Các cơ sở sử dụng nhãn hiệu gần giống thương hiệu của chị M để bán hàng kém chất lượng đã thực hiện hành vi gây nhầm lẫn và xâm phạm quyền sở hữu trí tuệ.", "answer": true, "explain": "ĐÚNG. Việc sử dụng hình ảnh, nhãn hiệu tương tự gây nhầm lẫn với thương hiệu đã có uy tín là hành vi cạnh tranh không lành mạnh và xâm phạm quyền sở hữu trí tuệ."}, {"label": "d", "text": "Để bảo vệ quyền lợi hợp pháp của mình trước các hành vi cạnh tranh không lành mạnh trên không gian mạng, chị M có quyền thu thập bằng chứng và yêu cầu cơ quan chức năng xử lý theo quy định pháp luật.", "answer": true, "explain": "ĐÚNG. Chủ thể bị xâm phạm quyền lợi có quyền thu thập chứng cứ và khiếu nại, tố cáo đến cơ quan quản lý thị trường/cạnh tranh để xử lý theo pháp luật."}]}, {"id": 13, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Trong nền kinh tế thị trường, số lượng hàng hoá, dịch vụ mà nhà cung cấp sẵn sàng đáp ứng cho nhu cầu của thị trường với mức giá được xác định trong khoảng thời gian nhất định được gọi là gì?", "options": ["Cầu.", "Cung.", "Giá trị.", "Lợi nhuận."], "answer": 1, "explain": "Cung là số lượng hàng hóa, dịch vụ mà nhà cung cấp sẵn sàng và có khả năng đáp ứng cho thị trường ở mức giá xác định trong một khoảng thời gian nhất định."}, {"id": 14, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Lượng hàng hoá, dịch vụ mà người tiêu dùng sẵn sàng mua với một mức giá nhất định trong khoảng thời gian xác định được gọi là", "options": ["cung thị trường.", "chi phí sản xuất.", "cầu thị trường.", "nguồn lực kinh tế."], "answer": 2, "explain": "Cầu thị trường là lượng hàng hóa, dịch vụ mà người tiêu dùng sẵn sàng và có khả năng thanh toán để mua tại một mức giá và thời gian xác định."}, {"id": 15, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Nhân tố nào sau đây ảnh hưởng trực tiếp đến lượng cung hàng hóa của các chủ thể sản xuất kinh doanh?", "options": ["Thị hiếu của người tiêu dùng.", "Thu nhập bình quân của người dân.", "Giá cả các yếu tố đầu vào để sản xuất.", "Kì vọng của người mua về giá cả."], "answer": 2, "explain": "Giá các yếu tố đầu vào (nguyên liệu, nhân công, năng lượng...) tác động trực tiếp đến chi phí sản xuất và lợi nhuận, từ đó ảnh hưởng trực tiếp tới lượng cung. Các phương án A, B, D là nhân tố ảnh hưởng đến cầu."}, {"id": 16, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh thị trường hiện đại, việc hình thành và biến động cung – cầu chịu tác động mạnh mẽ từ yếu tố nào sau đây?", "options": ["Thương mại điện tử, nền tảng số và mạng xã hội.", "Chỉ phụ thuộc vào các khu chợ truyền thống địa phương.", "Sự ngưng trệ của các giao dịch xuyên biên giới.", "Việc loại bỏ hoàn toàn dữ liệu số khỏi kinh doanh."], "answer": 0, "explain": "Thương mại điện tử, nền tảng số và mạng xã hội giúp kết nối nhanh chóng người mua – người bán và tạo ra các trào lưu tiêu dùng, làm cung – cầu biến động rất nhanh."}, {"id": 17, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Nhận biết", "question": "Khi trên thị trường xảy ra tình trạng lượng cung lớn hơn lượng cầu (Cung > Cầu), giá cả hàng hóa thường biến động theo xu hướng nào?", "options": ["Giá cả tăng cao đột biến.", "Giá cả có xu hướng giảm.", "Giá cả luôn giữ nguyên cố định.", "Giá cả không chịu sự tác động."], "answer": 1, "explain": "Khi Cung > Cầu (dư thừa hàng hóa), người bán phải cạnh tranh nhau để tiêu thụ sản phẩm nên giá cả thị trường có xu hướng giảm xuống."}, {"id": 18, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao các xu hướng lan truyền trên mạng xã hội và hoạt động livestream bán hàng có thể làm biến động nhanh chóng lượng cầu đối với một sản phẩm?", "options": ["Vì mạng xã hội làm thay đổi trực tiếp thị hiếu, sở thích và kì vọng tiêu dùng của khách hàng.", "Vì các nền tảng số bắt buộc mọi người dùng phải mua sản phẩm khi xem livestream.", "Vì hoạt động livestream làm giảm toàn bộ chi phí nguyên liệu đầu vào của doanh nghiệp.", "Vì mạng xã hội xóa bỏ hoàn toàn sự tồn tại của các mặt hàng thay thế trên thị trường."], "answer": 0, "explain": "Trào lưu mạng xã hội và livestream tác động mạnh đến tâm lý, thị hiếu, sở thích và kì vọng của người tiêu dùng, khiến lượng cầu có thể tăng vọt trong thời gian rất ngắn."}, {"id": 19, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Việc các doanh nghiệp khai thác dữ liệu số (Big Data) để dự báo nhu cầu tiêu dùng trực tuyến giúp ích như thế nào trong việc điều tiết quan hệ cung – cầu?", "options": ["Giúp doanh nghiệp ấn định mức giá độc quyền cao nhất cho mọi loại hàng hóa.", "Giúp doanh nghiệp chủ động điều chỉnh khối lượng, cơ cấu cung phù hợp với cầu thị trường.", "Giúp người tiêu dùng không cần quan tâm đến thu nhập khi quyết định mua sắm.", "Giúp triệt tiêu hoàn toàn sự cạnh tranh giữa các nhà cung cấp trên thị trường số."], "answer": 1, "explain": "Dự báo cầu bằng dữ liệu lớn giúp doanh nghiệp chủ động kế hoạch sản xuất, điều chỉnh số lượng và cơ cấu hàng cung ứng sát với nhu cầu thực tế, tránh tồn kho hoặc thiếu hàng."}, {"id": 20, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Trong các phiên \"flash sale\" (giảm giá chớp nhoáng) trên sàn thương mại điện tử, lượng đơn đặt hàng thường tăng vọt trong thời gian ngắn. Hiện tượng này phản ánh tác động của nhân tố nào đến lượng cầu?", "options": ["Số lượng chủ thể tham gia cung ứng.", "Chi phí vận chuyển hàng hóa quốc tế.", "Giá cả hàng hóa và kì vọng của người tiêu dùng.", "Năng suất lao động của doanh nghiệp sản xuất."], "answer": 2, "explain": "Giá bán giảm sâu trong khung giờ giới hạn kết hợp với kì vọng mua được giá hời (sợ hết ưu đãi) khiến người tiêu dùng tăng mạnh lượng cầu."}, {"id": 21, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Sự phát triển của thị trường số và thương mại điện tử xuyên biên giới đã làm thay đổi mối quan hệ cung – cầu như thế nào?", "options": ["Thu hẹp phạm vi tiếp cận hàng hóa của người tiêu dùng chỉ trong phạm vi nội địa.", "Mở rộng không gian kết nối giữa cung và cầu, giúp hàng hóa tiếp cận khách hàng toàn cầu.", "Làm cho lượng cung hàng hóa luôn nhỏ hơn lượng cầu trong mọi thời điểm.", "Khiến các doanh nghiệp sản xuất không cần dựa vào cầu để quyết định cơ cấu sản phẩm."], "answer": 1, "explain": "Thương mại điện tử xuyên biên giới xóa nhòa khoảng cách địa lý, mở rộng không gian gặp gỡ giữa cung và cầu trên phạm vi toàn cầu."}, {"id": 22, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "mcq", "level": "Thông hiểu", "question": "Khi phân tích dữ liệu thị trường cho thấy nhu cầu tiêu dùng trực tuyến đối với mặt hàng thời trang xanh đang tăng cao (Cung < Cầu), doanh nghiệp nên đưa ra quyết định nào sau đây để tối ưu hóa lợi nhuận?", "options": ["Thu hẹp quy mô sản xuất và cắt giảm nguồn cung ra thị trường.", "Giữ nguyên sản lượng cũ và ngừng quảng bá trên các nền tảng số.", "Mở rộng quy mô sản xuất, đa dạng mẫu mã để đáp ứng kịp thời nhu cầu thị trường.", "Tăng giá bán gấp nhiều lần mà không cần quan tâm đến chất lượng sản phẩm."], "answer": 2, "explain": "Khi Cung < Cầu và thị trường đang tăng trưởng, doanh nghiệp nên mở rộng sản xuất, đa dạng mẫu mã để nắm bắt cơ hội, tăng doanh số và tối ưu lợi nhuận bền vững."}, {"id": 23, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Nhờ theo dõi dữ liệu từ khóa tìm kiếm và xu hướng thảo luận trên mạng xã hội, Công ty nông sản X nhận thấy nhu cầu tiêu dùng các loại hạt dinh dưỡng ăn kiêng tăng mạnh trước dịp lễ hội. Ngay lập tức, công ty điều chỉnh kế hoạch sản xuất, tăng nguồn cung sản phẩm đóng gói tiện lợi và tổ chức các phiên livestream bán hàng kết hợp mã giảm giá trên sàn thương mại điện tử. Nhờ dự báo đúng, toàn bộ lượng hàng cung ứng của công ty được tiêu thụ hết với mức lợi nhuận cao.", "items": [{"label": "a", "text": "Sự gia tăng nhu cầu tiêu dùng hạt dinh dưỡng xuất phát từ sự thay đổi về thị hiếu, sở thích của người tiêu dùng trên mạng xã hội.", "answer": true, "explain": "ĐÚNG. Xu hướng ăn kiêng lành mạnh lan tỏa trên mạng xã hội làm thay đổi thị hiếu, sở thích của khách hàng, kéo theo cầu tăng mạnh."}, {"label": "b", "text": "Việc Công ty X sử dụng dữ liệu tìm kiếm để điều chỉnh kế hoạch sản xuất thể hiện vai trò của cầu như \"đơn đặt hàng\" của thị trường đối với nhà cung ứng.", "answer": true, "explain": "ĐÚNG. Cầu định hướng cho sản xuất (vai trò như \"đơn đặt hàng\" của thị trường), giúp Công ty X điều chỉnh cơ cấu và sản lượng cung cho phù hợp."}, {"label": "c", "text": "Tổ chức livestream bán hàng kết hợp mã giảm giá là biện pháp giúp Công ty X kích thích cầu, thúc đẩy tốc độ tiêu thụ hàng hóa.", "answer": true, "explain": "ĐÚNG. Livestream tăng độ tiếp cận còn mã giảm giá làm giảm giá mua thực tế, giúp kích thích lượng cầu và đẩy nhanh tốc độ tiêu thụ."}, {"label": "d", "text": "Nếu dữ liệu thị trường cho thấy nguồn cung hạt dinh dưỡng đang vượt quá xa nhu cầu (Cung > Cầu), Công ty X vẫn nên tiếp tục mở rộng sản xuất ồ ạt để chiếm lĩnh thị trường.", "answer": false, "explain": "SAI. Khi Cung > Cầu, mở rộng sản xuất ồ ạt sẽ dẫn đến tồn kho lớn, giá giảm sâu và thua lỗ; doanh nghiệp cần thu hẹp hoặc chuyển hướng sản phẩm."}]}, {"id": 24, "lesson": 2, "lessonTitle": "Bài 2: Cung – Cầu trong nền kinh tế thị trường", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Trong đợt \"siêu sale\" ngày đôi trên các nền tảng mua sắm trực tuyến, nhiều gian hàng tung ra chương trình giảm giá sâu và miễn phí vận chuyển. Bạn H nhận thấy đây là cơ hội mua sắm tiết kiệm nên đã lên danh sách các vật dụng học tập thiết yếu đang cần dùng để đặt mua. Trong khi đó, bạn K lại bị cuốn theo hiệu ứng đám đông từ các phiên livestream, đặt mua rất nhiều quần áo và phụ kiện giảm giá dù bản thân chưa có nhu cầu sử dụng, dẫn đến lãng phí tiền bạc.", "items": [{"label": "a", "text": "Các chương trình giảm giá sâu và miễn phí vận chuyển trong dịp \"siêu sale\" là yếu tố tác động trực tiếp làm tăng lượng cầu mua sắm trực tuyến.", "answer": true, "explain": "ĐÚNG. Giá bán và chi phí mua hàng giảm trực tiếp kích thích người tiêu dùng đặt mua nhiều hơn, làm tăng lượng cầu."}, {"label": "b", "text": "Bạn H đã biết vận dụng quan hệ cung – cầu và biến động giá cả để đưa ra quyết định tiêu dùng phù hợp, tiết kiệm chi phí.", "answer": true, "explain": "ĐÚNG. Bạn H mua đúng thứ mình cần vào thời điểm giá giảm sâu, thể hiện hành vi tiêu dùng thông minh và hợp lý."}, {"label": "c", "text": "Quyết định mua sắm của bạn K chịu ảnh hưởng chủ yếu từ hiệu ứng đám đông và tâm lý kì vọng giá rẻ hơn là nhu cầu thực tế của bản thân.", "answer": true, "explain": "ĐÚNG. Bạn K mua nhiều món chưa cần dùng chỉ vì bị cuốn theo livestream và giá rẻ, dẫn tới tiêu dùng cảm tính và lãng phí."}, {"label": "d", "text": "Để trở thành người tiêu dùng thông minh trong môi trường thương mại điện tử, học sinh nên tận dụng mọi chương trình \"flash sale\" để mua tích trữ càng nhiều hàng hóa càng tốt.", "answer": false, "explain": "SAI. Người tiêu dùng thông minh chỉ mua sắm dựa trên nhu cầu thực tế và khả năng tài chính, tránh mua tích trữ ồ ạt gây lãng phí."}]}, {"id": 25, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Nhận biết", "question": "Sự tăng mức giá chung các hàng hoá, dịch vụ của nền kinh tế (thường tính bằng chỉ số giá tiêu dùng CPI) một cách liên tục trong một thời gian nhất định được gọi là gì?", "options": ["Giảm phát.", "Lạm phát.", "Khủng hoảng thừa.", "Độc quyền giá."], "answer": 1, "explain": "Đây là định nghĩa chuẩn của lạm phát: mức giá chung của nền kinh tế (đo bằng CPI) tăng liên tục trong một khoảng thời gian nhất định."}, {"id": 26, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Nhận biết", "question": "Căn cứ vào mức độ tăng của giá cả hằng năm từ (10%) đến (1,000%) gây bất ổn nghiêm trọng trong nền kinh tế được gọi là loại hình nào sau đây?", "options": ["Lạm phát vừa phải.", "Lạm phát phi mã.", "Siêu lạm phát.", "Lạm phát kiểm soát."], "answer": 1, "explain": "Phân loại lạm phát: dưới 10% là lạm phát vừa phải; từ 10% đến dưới 1.000% (2–3 chữ số) là lạm phát phi mã; từ 1.000% trở lên là siêu lạm phát."}, {"id": 27, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh kinh tế toàn cầu hiện nay, yếu tố mới nào sau đây có thể tác động làm chi phí sản xuất tăng cao, dẫn đến lạm phát?", "options": ["Biến động giá năng lượng và đứt gãy chuỗi cung ứng toàn cầu.", "Ứng dụng trí tuệ nhân tạo để tối ưu hóa dây chuyền sản xuất.", "Nhà nước thực hiện chính sách cắt giảm chi tiêu công.", "Nguồn cung hàng hóa thiết yếu trên thị trường dồi dào."], "answer": 0, "explain": "Giá năng lượng tăng và đứt gãy chuỗi cung ứng toàn cầu làm đội chi phí đầu vào và vận tải, gây ra lạm phát chi phí đẩy."}, {"id": 28, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Nhận biết", "question": "Khi lạm phát tăng cao kéo dài sẽ gây ra hậu quả nào sau đây đối với đời sống xã hội?", "options": ["Mức sống của người dân trong xã hội giảm sút, đời sống khó khăn.", "Sức mua của đồng tiền tăng lên, kích thích người dân gửi tiết kiệm.", "Doanh nghiệp mở rộng quy mô đầu tư và tuyển dụng thêm lao động.", "Giá cả hàng hóa ổn định, hạn chế tình trạng đầu cơ tích trữ."], "answer": 0, "explain": "Lạm phát cao kéo dài làm đồng tiền mất giá, sức mua giảm mạnh, chi phí sinh hoạt tăng cao khiến mức sống của người dân suy giảm."}, {"id": 29, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Nhận biết", "question": "Để kiểm soát và kiềm chế lạm phát, Nhà nước sử dụng công cụ nào thuộc chính sách tài khóa?", "options": ["Tăng lãi suất điều hành và giảm mức cung tiền.", "Cắt giảm chi tiêu công của các cơ quan nhà nước.", "Khuyến khích ngân hàng thương mại hạ lãi suất cho vay.", "Phát hành thêm tiền mặt đưa vào lưu thông thị trường."], "answer": 1, "explain": "Chính sách tài khóa gồm thuế và chi tiêu công. Cắt giảm chi tiêu công giúp giảm tổng cầu, kiềm chế lạm phát. (Phương án A thuộc chính sách tiền tệ)."}, {"id": 30, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao sự biến động tăng giá năng lượng (xăng, dầu, điện) trên thị trường thế giới lại nhanh chóng đẩy nền kinh tế rơi vào tình trạng lạm phát?", "options": ["Vì năng lượng là yếu tố đầu vào thiết yếu, khi tăng giá sẽ đẩy chi phí sản xuất nhiều ngành tăng theo.", "Vì giá năng lượng tăng làm cho lượng tiền phát hành trong lưu thông tự động tăng lên gấp bội.", "Vì người tiêu dùng sẽ chuyển toàn bộ thu nhập sang đầu cơ, tích trữ xăng dầu và điện năng.", "Vì giá năng lượng tăng khiến năng suất lao động của toàn xã hội giảm xuống mức bằng không."], "answer": 0, "explain": "Xăng, dầu, điện là đầu vào cơ bản của hầu hết ngành sản xuất và vận tải; khi giá năng lượng tăng sẽ kéo theo mặt bằng giá hàng hóa, dịch vụ đồng loạt tăng."}, {"id": 31, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Thông hiểu", "question": "Trong bối cảnh chuyển đổi số và ứng dụng trí tuệ nhân tạo (AI), việc doanh nghiệp đầu tư tự động hóa để giảm chi phí vận hành và tăng năng suất lao động có ý nghĩa như thế nào đối với việc kiềm chế lạm phát?", "options": ["Làm giảm áp lực tăng chi phí sản xuất đầu vào, góp phần bình ổn giá bán hàng hóa.", "Làm tăng tổng cầu tiêu dùng đột biến khiến giá cả hàng hóa leo thang liên tục.", "Buộc Nhà nước phải phát hành thêm tiền để hỗ trợ chi phí công nghệ cho doanh nghiệp.", "Khiến tình trạng đầu cơ, găm hàng hóa thiết yếu diễn ra phổ biến hơn trên thị trường."], "answer": 0, "explain": "Tự động hóa và AI giúp tăng năng suất, hạ giá thành sản xuất, từ đó giảm áp lực lạm phát chi phí đẩy và góp phần giữ ổn định giá bán."}, {"id": 32, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Thông hiểu", "question": "Khi nền kinh tế xuất hiện dấu hiệu lạm phát phi mã do tổng cầu tăng quá cao, việc Ngân hàng Nhà nước thực hiện chính sách tiền tệ thắt chặt (tăng lãi suất, giảm cung tiền) nhằm mục đích gì?", "options": ["Khuyến khích người dân rút toàn bộ tiền tiết kiệm để đầu tư vào bất động sản và vàng.", "Hút bớt lượng tiền trong lưu thông, kiềm chế tổng cầu để hạ nhiệt mức giá chung.", "Tạo điều kiện cho các doanh nghiệp vay vốn giá rẻ để mở rộng sản xuất ồ ạt.", "Xóa bỏ hoàn toàn sự biến động của chỉ số giá tiêu dùng (CPI) trên thị trường."], "answer": 1, "explain": "Tăng lãi suất khuyến khích gửi tiết kiệm và hạn chế vay mượn, giúp hút bớt tiền trong lưu thông, giảm sức nóng tổng cầu và hạ nhiệt lạm phát."}, {"id": 33, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Thông hiểu", "question": "Lạm phát tăng cao kết hợp với quá trình tự động hóa mạnh mẽ trong sản xuất sẽ tác động kép như thế nào đến người lao động phổ thông?", "options": ["Vừa làm tăng thu nhập thực tế vừa mở rộng cơ hội việc làm giản đơn.", "Vừa làm giảm sức mua tiền lương vừa gia tăng nguy cơ mất việc làm, ảnh hưởng an sinh xã hội.", "Giúp người lao động dễ dàng chuyển đổi nghề nghiệp mà không cần đào tạo lại kỹ năng.", "Làm giảm chi phí sinh hoạt hằng ngày nhưng khiến lãi suất tiền gửi tiết kiệm tăng cao."], "answer": 1, "explain": "Lạm phát cao làm giảm sức mua của tiền lương thực tế, trong khi tự động hóa dễ thay thế lao động giản đơn, tạo tác động kép đe dọa thu nhập và an sinh xã hội."}, {"id": 34, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao một mức độ lạm phát vừa phải (0%) – dưới (10%) lại được xem là yếu tố tích cực đối với sự phát triển của nền kinh tế?", "options": ["Vì mức giá tăng nhẹ và ổn định giúp kích thích doanh nghiệp mở rộng đầu tư, sản xuất kinh doanh.", "Vì lạm phát vừa phải giúp đồng tiền tăng giá trị nhanh chóng so với các ngoại tệ mạnh.", "Vì người tiêu dùng có xu hướng ngừng mua sắm để tích trữ tiền mặt trong thời gian dài.", "Vì Nhà nước không cần sử dụng bất kỳ công cụ điều tiết vĩ mô nào đối với thị trường."], "answer": 0, "explain": "Lạm phát vừa phải tạo kỳ vọng lợi nhuận tích cực, khuyến khích doanh nghiệp mở rộng sản xuất, vay vốn đầu tư và tạo thêm việc làm mà không gây xáo trộn đời sống."}, {"id": 35, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Do xung đột chính trị và biến động chuỗi cung ứng toàn cầu, giá xăng dầu và nguyên liệu nhập khẩu tăng mạnh, đẩy chi phí vận tải và giá hàng hóa tiêu dùng trong nước tăng cao. Trước áp lực lạm phát, Chính phủ đã chỉ đạo thực hiện đồng bộ nhiều giải pháp: điều hành chính sách tiền tệ linh hoạt, cắt giảm các khoản chi tiêu công chưa thực sự cần thiết, giảm thuế bảo vệ môi trường đối với xăng dầu và tăng cường kiểm tra, xử lý nghiêm các hành vi đầu cơ, tích trữ làm tăng giá bất hợp lý.", "items": [{"label": "a", "text": "Lạm phát xảy ra trong tình huống trên chủ yếu xuất phát từ nguyên nhân chi phí sản xuất và giá nguyên liệu đầu vào tăng cao.", "answer": true, "explain": "ĐÚNG. Giá xăng dầu, nguyên liệu nhập khẩu và chi phí vận tải tăng là nguyên nhân trực tiếp của lạm phát chi phí đẩy."}, {"label": "b", "text": "Việc Chính phủ cắt giảm các khoản chi tiêu công chưa cần thiết và giảm thuế xăng dầu là sự vận dụng công cụ của chính sách tài khóa để kiềm chế lạm phát.", "answer": true, "explain": "ĐÚNG. Điều chỉnh thuế và chi tiêu công là hai công cụ cốt lõi của chính sách tài khóa nhằm bình ổn giá và kiềm chế lạm phát."}, {"label": "c", "text": "Tăng cường kiểm tra, xử lý các hành vi đầu cơ, tích trữ giúp ngăn chặn tình trạng khan hiếm giả tạo và giữ ổn định cung – cầu thị trường.", "answer": true, "explain": "ĐÚNG. Xử lý đầu cơ, găm hàng giúp hàng hóa lưu thông bình thường, tránh tâm lý hoảng loạn và sốt giá ảo."}, {"label": "d", "text": "Để bảo vệ giá trị tài sản khi lạm phát tăng cao, người dân nên tập trung gom mua tích trữ hàng hóa thiết yếu với số lượng lớn để chờ giá tăng.", "answer": false, "explain": "SAI. Gom mua tích trữ ồ ạt gây khan hiếm giả tạo, đẩy giá cả tăng cao hơn nữa và có thể vi phạm quy định về đầu cơ."}]}, {"id": 36, "lesson": 3, "lessonTitle": "Bài 3: Lạm phát", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Trong bối cảnh kinh tế biến động và chi phí sinh hoạt tăng cao do lạm phát, gia đình chị T phải tính toán lại kế hoạch tài chính hằng tháng. Thay vì mua sắm theo cảm tính như trước, chị T lập danh sách chi tiêu ưu tiên cho các nhu cầu thiết yếu, tận dụng các nền tảng số để so sánh giá cả và săn các chương trình ưu đãi minh bạch. Đồng thời, vợ chồng chị cũng chủ động tham gia các khóa học nâng cao kỹ năng ứng dụng trí tuệ nhân tạo (AI) vào công việc để giữ vững việc làm và cải thiện thu nhập.", "items": [{"label": "a", "text": "Lạm phát tăng cao làm chi phí sinh hoạt đắt đỏ hơn, buộc các hộ gia đình phải điều chỉnh thói quen tiêu dùng để đảm bảo mức sống.", "answer": true, "explain": "ĐÚNG. Khi giá cả leo thang, lập kế hoạch chi tiêu và ưu tiên nhu cầu thiết yếu là phản ứng cần thiết để cân đối ngân sách gia đình."}, {"label": "b", "text": "Việc chị T cắt giảm các khoản chi không cần thiết và so sánh giá trước khi mua là cách ứng xử phù hợp giúp giảm tác động tiêu cực của lạm phát.", "answer": true, "explain": "ĐÚNG. Tiêu dùng có kế hoạch và so sánh giá giúp tối ưu hóa đồng tiền, giảm áp lực tài chính trong thời kỳ giá cả tăng."}, {"label": "c", "text": "Chủ động học tập kỹ năng ứng dụng AI để nâng cao năng suất lao động là giải pháp thiết thực giúp người lao động thích ứng với biến động của thị trường việc làm thời kỳ lạm phát.", "answer": true, "explain": "ĐÚNG. Nâng cao năng lực chuyên môn và kỹ năng công nghệ giúp giữ vững việc làm và tăng thu nhập để bù đắp lạm phát."}, {"label": "d", "text": "Trong thời kỳ lạm phát tăng cao, người dân nên giữ toàn bộ thu nhập bằng tiền mặt tại nhà thay vì gửi tiết kiệm hoặc đầu tư sinh lời hợp pháp.", "answer": false, "explain": "SAI. Giữ tiền mặt nhàn rỗi khi lạm phát cao sẽ khiến tài sản bị mất giá nhanh chóng do sức mua đồng tiền giảm."}]}, {"id": 37, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Nhận biết", "question": "Tình trạng người lao động mong muốn có việc làm nhưng chưa tìm được việc làm được gọi là gì?", "options": ["Thiếu việc làm.", "Thất nghiệp.", "Lãn công.", "Nghỉ hưu sớm."], "answer": 1, "explain": "Thất nghiệp là tình trạng người trong độ tuổi lao động, có khả năng lao động, mong muốn làm việc nhưng chưa tìm được việc làm."}, {"id": 38, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Nhận biết", "question": "Loại hình thất nghiệp gắn liền với sự biến động cơ cấu kinh tế và sự thay đổi của công nghệ dẫn đến yêu cầu lao động có trình độ cao hơn, lao động không đáp ứng yêu cầu sẽ bị đào thải được gọi là", "options": ["thất nghiệp tạm thời.", "thất nghiệp chu kì.", "thất nghiệp cơ cấu.", "thất nghiệp tự nguyện."], "answer": 2, "explain": "Thất nghiệp cơ cấu phát sinh khi cơ cấu kinh tế hoặc công nghệ thay đổi làm kỹ năng của người lao động không còn phù hợp với yêu cầu mới của thị trường."}, {"id": 39, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Nhận biết", "question": "Nguyên nhân chủ quan nào sau đây dẫn đến tình trạng thất nghiệp của người lao động?", "options": ["Do cơ sở sản xuất kinh doanh phải đóng cửa vì suy thoái.", "Do sự mất cân đối giữa cung và cầu trên thị trường lao động.", "Do người lao động bị đuổi việc vì vi phạm kỉ luật lao động.", "Do sự đứt gãy của chuỗi cung ứng hàng hóa trên toàn cầu."], "answer": 2, "explain": "Nguyên nhân chủ quan xuất phát từ chính bản thân người lao động (vi phạm kỉ luật, tự ý bỏ việc, thiếu kỹ năng...). Các phương án A, B, D là nguyên nhân khách quan."}, {"id": 40, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh chuyển đổi số hiện nay, thị trường lao động đang chịu sự tác động mạnh mẽ và thay đổi nhanh chóng bởi yếu tố nào sau đây?", "options": ["Tự động hóa và trí tuệ nhân tạo (AI).", "Việc thu hẹp hoàn toàn các ngành dịch vụ số.", "Sự giảm sút nhu cầu đào tạo nghề nghiệp.", "Hạn chế ứng dụng công nghệ trong sản xuất."], "answer": 0, "explain": "Tự động hóa và AI đang làm thay đổi nhanh chóng cơ cấu việc làm, thay thế nhiều công việc lặp lại đồng thời tạo ra các vị trí đòi hỏi kỹ năng số."}, {"id": 41, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Nhận biết", "question": "Khi tỉ lệ thất nghiệp tăng cao sẽ gây ra hậu quả nào sau đây đối với doanh nghiệp?", "options": ["Nhu cầu xã hội giảm sút, cơ hội kinh doanh của doanh nghiệp bị thu hẹp.", "Nguồn nhân lực chất lượng cao luôn dồi dào với chi phí tiền lương thấp.", "Sức mua của thị trường tăng mạnh giúp doanh nghiệp mở rộng quy mô.", "Ngân sách nhà nước tăng nhanh nhờ nguồn thu thuế từ doanh nghiệp."], "answer": 0, "explain": "Khi nhiều người mất việc, thu nhập xã hội giảm khiến sức mua và tổng cầu suy yếu, làm doanh nghiệp khó tiêu thụ hàng hóa và thu hẹp cơ hội kinh doanh."}, {"id": 42, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Thông hiểu", "question": "Việc nhiều nhà máy sản xuất ứng dụng robot tự động hóa và trí tuệ nhân tạo (AI) thay thế cho công nhân lắp ráp thủ công khiến một bộ phận người lao động mất việc làm thuộc loại hình thất nghiệp nào sau đây?", "options": ["Thất nghiệp tạm thời.", "Thất nghiệp tự nguyện.", "Thất nghiệp cơ cấu.", "Thất nghiệp chu kì."], "answer": 2, "explain": "Mất việc do robot và AI thay thế công việc thủ công là biểu hiện điển hình của thất nghiệp cơ cấu (do thay đổi công nghệ sản xuất)."}, {"id": 43, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao sự phát triển mạnh mẽ của trí tuệ nhân tạo (AI) và chuyển đổi số lại đặt ra yêu cầu cấp thiết về việc đào tạo lại kỹ năng cho người lao động?", "options": ["Vì công nghệ mới làm thay đổi tính chất công việc, đòi hỏi người lao động phải có trình độ và kỹ năng số để không bị đào thải.", "Vì các doanh nghiệp công nghệ không còn tuyển dụng người lao động có bằng cấp chuyên môn.", "Vì quá trình tự động hóa sẽ xóa bỏ hoàn toàn tình trạng thất nghiệp tự nhiên trong nền kinh tế.", "Vì người lao động chỉ cần biết sử dụng mạng xã hội là có thể đáp ứng mọi vị trí việc làm mới."], "answer": 0, "explain": "Công nghệ mới liên tục thay đổi quy trình làm việc; đào tạo lại kỹ năng (reskilling) giúp người lao động thích nghi với công việc mới và tránh thất nghiệp cơ cấu."}, {"id": 44, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Thông hiểu", "question": "Khi nền kinh tế rơi vào suy thoái do đứt gãy chuỗi cung ứng toàn cầu, nhiều doanh nghiệp xuất khẩu bị cắt giảm đơn hàng và buộc phải thu hẹp sản xuất khiến công nhân mất việc làm. Hiện tượng này phản ánh loại hình thất nghiệp nào?", "options": ["Thất nghiệp tự nguyện.", "Thất nghiệp chu kì.", "Thất nghiệp tạm thời.", "Thất nghiệp do vi phạm kỉ luật."], "answer": 1, "explain": "Thất nghiệp chu kì xảy ra khi nền kinh tế rơi vào giai đoạn suy thoái, tổng cầu giảm khiến doanh nghiệp thu hẹp sản xuất và cắt giảm lao động."}, {"id": 45, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Thông hiểu", "question": "Việc Nhà nước triển khai các chính sách hỗ trợ doanh nghiệp đào tạo lại nghề nghiệp cho người lao động và phát triển hệ thống giáo dục nghề nghiệp chất lượng cao có ý nghĩa như thế nào?", "options": ["Giúp người lao động nâng cao trình độ, thích ứng với thị trường lao động hiện đại và giảm nguy cơ thất nghiệp.", "Giúp người lao động được hưởng trợ cấp thất nghiệp suốt đời mà không cần tìm kiếm việc làm mới.", "Buộc tất cả các doanh nghiệp phải giữ nguyên quy trình sản xuất thủ công để duy trì việc làm.", "Xóa bỏ hoàn toàn sự cạnh tranh giữa các ứng viên khi tham gia tuyển dụng trên thị trường lao động."], "answer": 0, "explain": "Đào tạo nghề chất lượng cao giúp nâng cao năng lực người lao động, thu hẹp khoảng cách kỹ năng và giảm thiểu thất nghiệp bền vững."}, {"id": 46, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "mcq", "level": "Thông hiểu", "question": "Để chủ động phòng tránh nguy cơ thất nghiệp trong tương lai trước xu hướng tự động hóa và kinh tế số, học sinh trung học phổ thông cần có định hướng nào sau đây?", "options": ["Chỉ lựa chọn những công việc giản đơn, không đòi hỏi kỹ năng công nghệ để dễ xin việc.", "Tích cực học tập, rèn luyện kỹ năng số, ngoại ngữ và tìm hiểu xu hướng thị trường lao động để chọn ngành nghề phù hợp.", "Trì hoãn việc học tập chuyên môn vì trí tuệ nhân tạo (AI) sẽ thay thế hoàn toàn con người trong mọi lĩnh vực.", "Lựa chọn ngành nghề theo phong trào đám đông mà không cần quan tâm đến năng lực của bản thân."], "answer": 1, "explain": "Chủ động trang bị tri thức, kỹ năng số, ngoại ngữ và định hướng nghề nghiệp sớm giúp học sinh có lợi thế cạnh tranh vững chắc trên thị trường lao động tương lai."}, {"id": 47, "lesson": 4, "lessonTitle": "Bài 4: Thất nghiệp", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Trước làn sóng chuyển đổi số và ứng dụng trí tuệ nhân tạo (AI), Công ty dệt may K đã đầu tư dây chuyền cắt may tự động nhằm nâng cao năng suất và chất lượng sản phẩm. Sự thay đổi công nghệ này khiến 120 công nhân vận hành máy truyền thống không đáp ứng được yêu cầu kỹ thuật mới và có nguy cơ mất việc làm. Thay vì sa thải ngay lập tức, Công ty K đã phối hợp với Trung tâm Giáo dục nghề nghiệp địa phương mở các lớp đào tạo lại kỹ năng điều khiển thiết bị tự động cho số công nhân trên, đồng thời nhận được gói hỗ trợ kinh phí đào tạo nghề từ chính sách của Nhà nước.", "items": [{"label": "a", "text": "Nguy cơ mất việc làm của 120 công nhân tại Công ty K thuộc dạng thất nghiệp cơ cấu do sự thay đổi của công nghệ sản xuất.", "answer": true, "explain": "ĐÚNG. Công nghệ dây chuyền tự động thay đổi yêu cầu kỹ thuật khiến công nhân truyền thống có nguy cơ bị đào thải – đó là thất nghiệp cơ cấu."}, {"label": "b", "text": "Việc Công ty K phối hợp tổ chức đào tạo lại kỹ năng cho công nhân thể hiện trách nhiệm xã hội của doanh nghiệp và giúp người lao động thích ứng với chuyển đổi số.", "answer": true, "explain": "ĐÚNG. Không sa thải ngay mà tổ chức đào tạo lại giúp người lao động giữ việc làm, thể hiện rõ trách nhiệm xã hội và nhân văn của doanh nghiệp."}, {"label": "c", "text": "Chính sách hỗ trợ kinh phí đào tạo nghề của Nhà nước trong tình huống trên là biện pháp thiết thực góp phần kiểm soát và kiềm chế thất nghiệp.", "answer": true, "explain": "ĐÚNG. Nhà nước hỗ trợ kinh phí đào tạo lại nghề giúp giảm gánh nặng cho doanh nghiệp và ngăn chặn thất nghiệp gia tăng."}, {"label": "d", "text": "Nếu một số công nhân từ chối tham gia lớp đào tạo lại và tự ý nghỉ việc vì ngại học công nghệ mới thì trường hợp của họ thuộc dạng thất nghiệp không tự nguyện.", "answer": false, "explain": "SAI. Công nhân chủ động từ chối đào tạo và tự ý nghỉ việc vì lý do cá nhân (ngại học) thuộc dạng thất nghiệp tự nguyện, không phải không tự nguyện."}]}, {"id": 48, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Nhận biết", "question": "Hoạt động lao động tạo ra thu nhập và không bị pháp luật cấm, có ý nghĩa quan trọng giúp mỗi người duy trì và cải thiện cuộc sống được gọi là gì?", "options": ["Thị trường lao động.", "Việc làm.", "Sức lao động.", "Tiền công."], "answer": 1, "explain": "Theo Bộ luật Lao động và SGK GDKT&PL 11, việc làm là hoạt động lao động tạo ra thu nhập mà pháp luật không cấm."}, {"id": 49, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Nhận biết", "question": "Nơi thực hiện các quan hệ xã hội giữa người bán sức lao động và người mua sức lao động, thông qua các hình thức thoả thuận về giá cả và các điều kiện làm việc khác được gọi là", "options": ["thị trường hàng hóa.", "thị trường việc làm.", "thị trường lao động.", "thị trường tài chính."], "answer": 2, "explain": "Thị trường lao động là nơi diễn ra sự thỏa thuận giữa người bán sức lao động (người lao động) và người mua sức lao động (người sử dụng lao động) về tiền lương và điều kiện làm việc."}, {"id": 50, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh kinh tế số và chuyển đổi số hiện nay, hình thức việc làm mới nào sau đây cho phép người lao động làm việc linh hoạt không bị giới hạn bởi không gian văn phòng truyền thống?", "options": ["Làm việc từ xa (remote work).", "Lao động thủ công truyền thống.", "Sản xuất nông nghiệp tự cung tự cấp.", "Làm việc theo dây chuyền khép kín tại xưởng."], "answer": 0, "explain": "Làm việc từ xa (remote work) tận dụng internet và nền tảng cộng tác số, giúp người lao động hoàn thành công việc linh hoạt ở bất cứ đâu."}, {"id": 51, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Nhận biết", "question": "Xu hướng tuyển dụng lao động trên thị trường hiện nay đòi hỏi người lao động cần trang bị nhóm kỹ năng nổi bật nào sau đây?", "options": ["Kỹ năng số, sử dụng trí tuệ nhân tạo (AI), xử lí dữ liệu và kỹ năng mềm.", "Chỉ cần sức khỏe thể chất tốt mà không cần trình độ chuyên môn.", "Kỹ năng vận hành máy móc cơ khí lạc hậu và ghi chép thủ công.", "Chỉ cần biết giao tiếp bằng ngôn ngữ địa phương trong phạm vi hẹp."], "answer": 0, "explain": "Doanh nghiệp hiện đại ưu tiên nhân sự vừa có kỹ năng công nghệ (kỹ năng số, AI, dữ liệu) vừa có kỹ năng mềm (giao tiếp, làm việc nhóm, giải quyết vấn đề)."}, {"id": 52, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Nhận biết", "question": "Một trong những xu hướng nổi lên trên thị trường lao động Việt Nam hiện nay là", "options": ["lao động giản đơn chiếm ưu thế tuyệt đối.", "gia tăng số lượng lao động trên các nền tảng công nghệ.", "xóa bỏ hoàn toàn các hình thức lao động tự do.", "giảm mạnh nhu cầu tuyển dụng nhân lực có kỹ năng mềm."], "answer": 1, "explain": "Cùng với kinh tế số, số lượng lao động tham gia trên các nền tảng công nghệ (giao hàng, gọi xe, freelancer, thương mại điện tử...) ngày càng gia tăng mạnh mẽ."}, {"id": 53, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Thông hiểu", "question": "Thị trường lao động và thị trường việc làm có mối quan hệ tác động qua lại như thế nào trong nền kinh tế thị trường?", "options": ["Thị trường việc làm kết nối cung – cầu lao động, giúp thị trường lao động nhanh chóng đạt trạng thái cân bằng.", "Thị trường lao động quyết định toàn bộ giá cả hàng hóa tiêu dùng trên thị trường việc làm.", "Thị trường việc làm hoạt động độc lập và không chịu sự chi phối của thị trường lao động.", "Thị trường lao động làm triệt tiêu nhu cầu tuyển dụng của các doanh nghiệp trên thị trường việc làm."], "answer": 0, "explain": "Thị trường việc làm đóng vai trò cầu nối thông tin và giao dịch giữa người tìm việc (cung) và nhà tuyển dụng (cầu), giúp thị trường lao động vận hành hiệu quả và hướng tới cân bằng."}, {"id": 54, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao quá trình tự động hóa và ứng dụng trí tuệ nhân tạo (AI) lại làm cho nhóm lao động giản đơn trở nên yếu thế trên thị trường tuyển dụng?", "options": ["Vì máy móc tự động và AI có thể thay thế hiệu quả các công việc lặp đi lặp lại với năng suất cao hơn.", "Vì pháp luật cấm các doanh nghiệp tuyển dụng lao động phổ thông vào làm việc trong nhà máy.", "Vì nhóm lao động giản đơn có mức lương yêu cầu cao hơn nhiều so với chuyên gia công nghệ.", "Vì các nền tảng số chỉ tuyển dụng lao động làm việc tự do (freelancer) ở nước ngoài."], "answer": 0, "explain": "Các công việc giản đơn, mang tính lặp lại có quy trình cố định rất dễ được thay thế bởi robot và AI với chi phí dài hạn thấp hơn và độ chính xác cao hơn."}, {"id": 55, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Thông hiểu", "question": "Sự phát triển của mô hình việc làm theo nền tảng số (gig economy) và lao động tự do (freelancer) mang lại ý nghĩa như thế nào đối với thị trường lao động?", "options": ["Mở rộng cơ hội tạo thu nhập linh hoạt, đa dạng hóa hình thức kết nối cung – cầu lao động.", "Buộc tất cả người lao động phải làm việc toàn thời gian cố định tại một doanh nghiệp duy nhất.", "Làm giảm tính cạnh tranh về chất lượng nguồn nhân lực trong bối cảnh hội nhập quốc tế.", "Xóa bỏ hoàn toàn vai trò quản lý của Nhà nước đối với quan hệ lao động trên thị trường."], "answer": 0, "explain": "Kinh tế việc làm tự do (gig economy) tạo ra nhiều lựa chọn công việc linh hoạt theo dự án hoặc thời gian, mở rộng cơ hội thu nhập và đa dạng hóa kết nối cung – cầu."}, {"id": 56, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Thông hiểu", "question": "Trong bối cảnh chuyển đổi số, việc nhiều nền tảng tuyển dụng trực tuyến ứng dụng dữ liệu số để phân tích hồ sơ ứng viên và gợi ý việc làm phù hợp phản ánh điều gì?", "options": ["Vai trò kết nối thông tin của thị trường việc làm ngày càng hiện đại, minh bạch và hiệu quả hơn.", "Người lao động không cần trau dồi kỹ năng chuyên môn vẫn dễ dàng trúng tuyển vị trí lương cao.", "Doanh nghiệp có thể tuyển dụng lao động mà không cần ký kết bất kỳ thỏa thuận hay hợp đồng nào.", "Thị trường lao động truyền thống đã ngừng hoạt động hoàn toàn tại các khu công nghiệp."], "answer": 0, "explain": "Ứng dụng dữ liệu số trong tuyển dụng giúp ghép nối chính xác ứng viên với vị trí phù hợp, tiết kiệm thời gian và tăng tính minh bạch của thị trường việc làm."}, {"id": 57, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "mcq", "level": "Thông hiểu", "question": "Trước sự biến động nhanh chóng của cơ cấu việc làm do tác động của AI và công nghệ số, học sinh cần xác định trách nhiệm nào sau đây để định hướng nghề nghiệp phù hợp?", "options": ["Phát triển năng lực tự học, rèn luyện kỹ năng số, tự đánh giá năng lực và sở thích bản thân.", "Chọn nghề nghiệp theo sự sắp đặt của người khác mà không cần tìm hiểu xu hướng thị trường.", "Chỉ tập trung học lý thuyết thuần túy và hạn chế tiếp cận các công cụ công nghệ mới.", "Lựa chọn những ngành nghề đang có nhiều người theo học nhất bất chấp năng lực cá nhân."], "answer": 0, "explain": "Định hướng nghề nghiệp đúng đắn đòi hỏi học sinh hiểu rõ năng lực, sở thích của mình, cập nhật xu hướng thị trường và rèn luyện năng lực tự học, kỹ năng số."}, {"id": 58, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Trong bối cảnh kinh tế số và hội nhập quốc tế sâu rộng, Công ty công nghệ truyền thông P đã chuyển đổi mô hình hoạt động sang kết hợp làm việc tại văn phòng và làm việc từ xa (remote work), đồng thời hợp tác với nhiều lao động tự do (freelancer) chuyên về thiết kế đồ họa và sáng tạo nội dung số. Khi tuyển dụng nhân sự mới, công ty ưu tiên các ứng viên thành thạo kỹ năng số, biết ứng dụng công cụ trí tuệ nhân tạo (AI) để xử lí dữ liệu và có kỹ năng làm việc nhóm trực tuyến hiệu quả.", "items": [{"label": "a", "text": "Việc Công ty P áp dụng mô hình làm việc từ xa và hợp tác với lao động tự do phản ánh xu hướng phát triển của các hình thức việc làm mới gắn với nền tảng công nghệ.", "answer": true, "explain": "ĐÚNG. Remote work và freelancer là những hình thức việc làm linh hoạt mới phát triển mạnh mẽ nhờ công nghệ số."}, {"label": "b", "text": "Các lao động tự do (freelancer) ký hợp đồng thực hiện dự án thiết kế đồ họa cho Công ty P để nhận thù lao là hoạt động việc làm hợp pháp tạo ra thu nhập.", "answer": true, "explain": "ĐÚNG. Freelancer thực hiện công việc sáng tạo theo hợp đồng dự án, tạo thu nhập và không bị pháp luật cấm nên là việc làm hợp pháp."}, {"label": "c", "text": "Tiêu chí tuyển dụng của Công ty P cho thấy năng lực thích ứng công nghệ (AI, dữ liệu số) và kỹ năng mềm đang trở thành lợi thế cạnh tranh quan trọng của người lao động.", "answer": true, "explain": "ĐÚNG. Doanh nghiệp ưu tiên ứng viên thành thạo AI, dữ liệu và làm việc nhóm trực tuyến – minh chứng rõ cho xu hướng tuyển dụng mới."}, {"label": "d", "text": "Vì xu hướng làm việc từ xa (remote work) ngày càng phổ biến nên người lao động tự do không cần tuân thủ kỷ luật thời gian hay cam kết chất lượng công việc với bên thuê lao động.", "answer": false, "explain": "SAI. Dù làm việc từ xa linh hoạt về không gian, người lao động vẫn phải tuân thủ tiến độ (deadline), chất lượng và các cam kết trong hợp đồng."}]}, {"id": 59, "lesson": 5, "lessonTitle": "Bài 5: Thị trường lao động và việc làm", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Nhận thấy sự bùng nổ của thương mại điện tử và tự động hóa đang làm thay đổi mạnh mẽ nhu cầu nhân lực, bạn N (học sinh lớp 11) đã chủ động tham gia câu lạc bộ công nghệ thông tin của trường để rèn luyện kỹ năng tin học, học cách sử dụng công cụ AI hỗ trợ học tập và nâng cao trình độ ngoại ngữ. Bên cạnh đó, N cũng làm các bài trắc nghiệm khám phá sở thích, đánh giá điểm mạnh của bản thân và tìm hiểu thông tin từ các ngày hội tư vấn hướng nghiệp để lựa chọn ngành học phù hợp sau khi tốt nghiệp THPT.", "items": [{"label": "a", "text": "Sự chủ động của bạn N xuất phát từ nhận thức đúng đắn về tác động của chuyển đổi số và tự động hóa đối với xu hướng tuyển dụng trên thị trường lao động.", "answer": true, "explain": "ĐÚNG. Bạn N nắm bắt sớm tác động của thương mại điện tử và tự động hóa để chuẩn bị hành trang nghề nghiệp từ sớm."}, {"label": "b", "text": "Việc bạn N tham gia câu lạc bộ tin học, học ngoại ngữ và kỹ năng AI là cách rèn luyện thiết thực để nâng cao chất lượng nguồn nhân lực tương lai.", "answer": true, "explain": "ĐÚNG. Tin học, ngoại ngữ và AI là những kỹ năng cốt lõi giúp nâng cao chất lượng và năng lực cạnh tranh của lao động trẻ."}, {"label": "c", "text": "Hành động tự đánh giá điểm mạnh, sở thích kết hợp tìm hiểu thông tin tư vấn hướng nghiệp giúp bạn N lựa chọn nghề nghiệp sát với năng lực bản thân và nhu cầu xã hội.", "answer": true, "explain": "ĐÚNG. Kết hợp hiểu bản thân (năng lực, sở thích) với hiểu thị trường (tư vấn hướng nghiệp) là cơ sở khoa học để chọn đúng nghề."}, {"label": "d", "text": "Trong thời đại trí tuệ nhân tạo phát triển mạnh, học sinh chỉ cần học giỏi sử dụng công cụ AI mà không cần trau dồi đạo đức nghề nghiệp hay kỹ năng giao tiếp xã hội.", "answer": false, "explain": "SAI. Đạo đức nghề nghiệp, tư duy phản biện và kỹ năng giao tiếp xã hội là những phẩm chất con người mà AI không thể thay thế và luôn được nhà tuyển dụng đề cao."}]}, {"id": 60, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Nhận biết", "question": "Trong lĩnh vực kinh doanh, ý tưởng có tính sáng tạo, khả thi mang đến lợi nhuận trong hoạt động kinh doanh được gọi là gì?", "options": ["Đạo đức kinh doanh.", "Ý tưởng kinh doanh.", "Trách nhiệm xã hội.", "Văn hóa doanh nghiệp."], "answer": 1, "explain": "Ý tưởng kinh doanh là những suy nghĩ có tính sáng tạo, mới mẻ và khả thi, có thể hiện thực hóa để mang lại lợi nhuận trong kinh doanh."}, {"id": 61, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh kinh tế số hiện nay, nguồn hình thành ý tưởng và cơ hội kinh doanh mới thường xuất phát từ lĩnh vực nào sau đây?", "options": ["Thương mại điện tử, mạng xã hội và kinh tế chia sẻ.", "Sản xuất thủ công khép kín theo kinh nghiệm cũ.", "Chỉ dựa vào nguồn vốn tự có mà không cần thị trường.", "Việc hạn chế sử dụng các nền tảng giao dịch trực tuyến."], "answer": 0, "explain": "Thương mại điện tử, mạng xã hội và kinh tế chia sẻ tạo ra nhiều mô hình mới, giúp phát hiện nhanh nhu cầu chưa được đáp ứng để hình thành ý tưởng kinh doanh."}, {"id": 62, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Nhận biết", "question": "Bên cạnh năng lực lãnh đạo, quản lí, chuyên môn và học tập, người kinh doanh trong bối cảnh chuyển đổi số hiện nay cần đặc biệt rèn luyện năng lực nào sau đây?", "options": ["Năng lực số và năng lực thích ứng linh hoạt.", "Năng lực ghi chép sổ sách thủ công truyền thống.", "Năng lực sản xuất khép kín không cần hợp tác.", "Năng lực quảng cáo phóng đại công dụng sản phẩm."], "answer": 0, "explain": "Môi trường kinh doanh số biến động rất nhanh, đòi hỏi người kinh doanh phải có năng lực số (công nghệ, dữ liệu) và khả năng thích ứng linh hoạt."}, {"id": 63, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Nhận biết", "question": "Tập hợp các nguyên tắc, chuẩn mực đạo đức cơ bản được biểu hiện cụ thể trong các lĩnh vực kinh doanh, có tác dụng điều chỉnh, đánh giá, hướng dẫn hành vi của các chủ thể kinh doanh được gọi là", "options": ["chiến lược kinh doanh.", "đạo đức kinh doanh.", "kế hoạch tài chính.", "mô hình quản trị."], "answer": 1, "explain": "Đạo đức kinh doanh là tập hợp các nguyên tắc, chuẩn mực đạo đức cơ bản giúp điều chỉnh, đánh giá và hướng dẫn hành vi của các chủ thể trong hoạt động kinh doanh."}, {"id": 64, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Nhận biết", "question": "Hành vi nào sau đây là biểu hiện vi phạm đạo đức kinh doanh trong môi trường thương mại điện tử?", "options": ["Công khai minh bạch nguồn gốc và giá bán sản phẩm.", "Quảng cáo sai sự thật và thuê người viết đánh giá giả.", "Bảo mật tuyệt đối thông tin cá nhân của khách hàng.", "Sản xuất các mặt hàng thân thiện với môi trường."], "answer": 1, "explain": "Quảng cáo gian dối và tạo đánh giá giả vi phạm nghiêm trọng chuẩn mực trung thực và tôn trọng quyền lợi người tiêu dùng trong đạo đức kinh doanh."}, {"id": 65, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Nhận biết", "question": "Trong bối cảnh phát triển bền vững hiện nay, yêu cầu về đạo đức kinh doanh của doanh nghiệp còn gắn liền với yếu tố nào sau đây?", "options": ["Trách nhiệm xã hội (CSR) và tiêu chuẩn phát triển bền vững ESG.", "Gia tăng tối đa lượng rác thải nhựa ra môi trường.", "Sao chép nhãn hiệu của các doanh nghiệp uy tín.", "Cắt giảm quyền lợi hợp pháp của người lao động."], "answer": 0, "explain": "Đạo đức kinh doanh hiện đại gắn chặt với Trách nhiệm xã hội của doanh nghiệp (CSR) và bộ tiêu chuẩn phát triển bền vững ESG (Môi trường – Xã hội – Quản trị)."}, {"id": 66, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao việc hình thành ý tưởng kinh doanh hiện nay cần dựa trên quan sát dữ liệu thị trường và xu hướng tiêu dùng xanh?", "options": ["Vì giúp doanh nghiệp xác định đúng nhu cầu thực tế của khách hàng và hướng tới phát triển bền vững.", "Vì dữ liệu thị trường giúp doanh nghiệp xóa bỏ hoàn toàn mọi rủi ro và chi phí sản xuất.", "Vì pháp luật cấm doanh nghiệp kinh doanh các sản phẩm thông thường không gắn nhãn xanh.", "Vì xu hướng tiêu dùng xanh làm giảm yêu cầu về chất lượng và tính sáng tạo của sản phẩm."], "answer": 0, "explain": "Quan sát dữ liệu thị trường giúp nắm trúng nhu cầu thực tế, còn gắn với tiêu dùng xanh giúp sản phẩm phù hợp xu thế dài hạn và phát triển bền vững."}, {"id": 67, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Thông hiểu", "question": "Sự phát triển của mô hình kinh tế chia sẻ và các nền tảng số mở ra cơ hội kinh doanh như thế nào cho các chủ thể khởi nghiệp?", "options": ["Giúp tận dụng hiệu quả nguồn lực nhàn rỗi, giảm chi phí mặt bằng và tiếp cận khách hàng rộng rãi.", "Giúp các chủ thể kinh doanh thu lợi nhuận cao mà không cần quan tâm đến chất lượng dịch vụ.", "Loại bỏ hoàn toàn sự cạnh tranh giữa các cá nhân và doanh nghiệp trên thị trường trực tuyến.", "Buộc người tiêu dùng chỉ được phép mua sắm thông qua một nền tảng công nghệ duy nhất."], "answer": 0, "explain": "Kinh tế chia sẻ và nền tảng số giúp startup tối ưu chi phí ban đầu (không tốn nhiều chi phí mặt bằng), khai thác tài nguyên nhàn rỗi và nhanh chóng tiếp cận thị trường lớn."}, {"id": 68, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Thông hiểu", "question": "Khi đánh giá một ý tưởng kinh doanh dựa trên 4 tiêu chí (điểm mạnh, điểm yếu, cơ hội, thách thức), chủ thể kinh doanh sẽ đạt được lợi ích gì?", "options": ["Khẳng định tính khả thi của cơ hội kinh doanh để xây dựng kế hoạch phát huy lợi thế, vượt qua rủi ro.", "Đảm bảo doanh nghiệp chắc chắn đạt lợi nhuận tối đa ngay trong ngày đầu tiên hoạt động.", "Xóa bỏ hoàn toàn sự tác động của các yếu tố bất lợi từ môi trường kinh doanh bên ngoài.", "Không cần phải trang bị thêm kiến thức chuyên môn hay kỹ năng quản lý doanh nghiệp."], "answer": 0, "explain": "Phân tích SWOT (Điểm mạnh, Điểm yếu, Cơ hội, Thách thức) giúp đánh giá khách quan tính khả thi, từ đó lập kế hoạch tận dụng lợi thế và chủ động phòng ngừa rủi ro."}, {"id": 69, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Thông hiểu", "question": "Vì sao việc thực hiện tốt đạo đức kinh doanh, trách nhiệm xã hội (CSR) và tiêu chuẩn phát triển bền vững ESG lại giúp doanh nghiệp phát triển lâu dài?", "options": ["Vì giúp xây dựng uy tín thương hiệu, củng cố niềm tin của khách hàng và sự ủng hộ của cộng đồng.", "Vì doanh nghiệp thực hiện CSR sẽ được miễn toàn bộ nghĩa vụ nộp thuế cho ngân sách nhà nước.", "Vì tiêu chuẩn ESG cho phép doanh nghiệp tự do ấn định giá bán độc quyền trên thị trường.", "Vì đạo đức kinh doanh thay thế hoàn toàn vai trò của công nghệ và vốn trong sản xuất."], "answer": 0, "explain": "Doanh nghiệp kinh doanh có đạo đức, có trách nhiệm với xã hội và môi trường sẽ nhận được sự tin tưởng của khách hàng, đối tác và cộng đồng – nền tảng cho sự phát triển bền vững."}, {"id": 70, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Thông hiểu", "question": "Hành vi gian lận thương mại và xâm phạm quyền sở hữu trí tuệ trên các nền tảng số gây ra hậu quả tiêu cực nào sau đây?", "options": ["Xâm phạm quyền lợi người tiêu dùng, làm suy giảm uy tín doanh nghiệp và gây bất ổn thị trường.", "Thúc đẩy sự sáng tạo và bảo vệ quyền lợi hợp pháp của các nhà sản xuất chân chính.", "Làm tăng niềm tin của khách hàng đối với các hoạt động mua sắm trực tuyến.", "Giúp các doanh nghiệp nhỏ dễ dàng mở rộng quy mô xuất khẩu hàng hóa ra quốc tế."], "answer": 0, "explain": "Gian lận thương mại và xâm phạm sở hữu trí tuệ trực tiếp xâm hại quyền lợi người tiêu dùng, làm xói mòn uy tín doanh nghiệp chân chính và gây méo mó, bất ổn thị trường."}, {"id": 71, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "mcq", "level": "Thông hiểu", "question": "Để hình thành phẩm chất đạo đức tốt trong môi trường kinh doanh số, người kinh doanh cần rèn luyện thái độ và hành vi nào sau đây?", "options": ["Trung thực, minh bạch thông tin sản phẩm, tôn trọng pháp luật và có trách nhiệm với cộng đồng.", "Sử dụng mọi chiêu trò truyền thông để hạ uy tín đối thủ cạnh tranh trên mạng xã hội.", "Chỉ quan tâm đến lợi nhuận trước mắt mà bỏ qua tác động xấu đến môi trường sinh thái.", "Thu thập và mua bán trái phép dữ liệu cá nhân của khách hàng để gia tăng doanh số."], "answer": 0, "explain": "Chuẩn mực cốt lõi của đạo đức kinh doanh là trung thực, minh bạch, tuân thủ pháp luật, tôn trọng khách hàng và có trách nhiệm với cộng đồng, môi trường."}, {"id": 72, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Qua phân tích dữ liệu tìm kiếm trên mạng xã hội và nhận thấy xu hướng tiêu dùng xanh đang lan tỏa mạnh mẽ trong giới trẻ, nhóm sinh viên năm cuối ngành Công nghệ thực phẩm đã nảy sinh ý tưởng sản xuất ống hút và hộp đựng thực phẩm tự phân hủy từ bã mía. Nhóm tiến hành khảo sát nhu cầu của các quán cà phê quanh khu vực, tính toán chi phí sản xuất, đánh giá điểm mạnh về chuyên môn cũng như thách thức từ các sản phẩm nhựa giá rẻ. Nhờ chuẩn bị kỹ lưỡng và tận dụng các nền tảng thương mại điện tử để phân phối, sản phẩm của nhóm nhanh chóng được thị trường đón nhận.", "items": [{"label": "a", "text": "Ý tưởng kinh doanh của nhóm sinh viên được hình thành từ sự kết hợp giữa lợi thế nội tại (kiến thức chuyên môn) và cơ hội bên ngoài (dữ liệu thị trường, xu hướng tiêu dùng xanh).", "answer": true, "explain": "ĐÚNG. Nhóm kết hợp giữa nguồn lực nội tại (chuyên môn Công nghệ thực phẩm) và tín hiệu bên ngoài (dữ liệu tìm kiếm, xu hướng tiêu dùng xanh)."}, {"label": "b", "text": "Việc nhóm sinh viên khảo sát nhu cầu, tính toán chi phí và phân tích điểm mạnh, thách thức thể hiện bước đánh giá cơ hội kinh doanh nhằm đảm bảo tính khả thi và bền vững.", "answer": true, "explain": "ĐÚNG. Khảo sát khách hàng, dự toán chi phí và phân tích điểm mạnh – thách thức (SWOT) là bước đánh giá cơ hội kinh doanh trước khi triển khai."}, {"label": "c", "text": "Lựa chọn sản xuất sản phẩm tự phân hủy từ bã mía không chỉ đáp ứng nhu cầu thị trường mà còn gắn hoạt động kinh doanh với mục tiêu phát triển bền vững, bảo vệ môi trường.", "answer": true, "explain": "ĐÚNG. Tận dụng phụ phẩm bã mía làm đồ tự phân hủy giúp giảm rác thải nhựa, hài hòa giữa mục tiêu lợi nhuận và bảo vệ môi trường."}, {"label": "d", "text": "Nếu sản phẩm nhựa giá rẻ tạo ra áp lực cạnh tranh lớn, nhóm sinh viên nên giảm chất lượng nguyên liệu và quảng cáo sai sự thật về độ bền để hạ giá thành.", "answer": false, "explain": "SAI. Giảm chất lượng và quảng cáo sai sự thật là hành vi vi phạm đạo đức kinh doanh và pháp luật, sẽ nhanh chóng đánh mất niềm tin khách hàng."}]}, {"id": 73, "lesson": 6, "lessonTitle": "Bài 6–7: Ý tưởng, cơ hội & Đạo đức kinh doanh", "type": "tf", "level": "Thông hiểu & Vận dụng", "context": "Công ty mỹ phẩm thiên nhiên M kinh doanh chủ yếu qua kênh livestream và sàn thương mại điện tử. Trong suốt quá trình hoạt động, công ty luôn công bố minh bạch bảng thành phần, giấy kiểm định an toàn, sử dụng bao bì tái chế đạt chuẩn môi trường và trích một phần lợi nhuận hỗ trợ các dự án trồng rừng (thực hiện trách nhiệm xã hội CSR). Trong khi đó, một số gian hàng đối thủ lại sao chép thiết kế bao bì của Công ty M, dùng hình ảnh cắt ghép sai sự thật để quảng cáo và thuê tài khoản ảo đánh giá 5 sao nhằm lừa dối người mua.", "items": [{"label": "a", "text": "Hoạt động kinh doanh của Công ty M thể hiện sự gắn kết chặt chẽ giữa đạo đức kinh doanh với trách nhiệm xã hội (CSR) và tiêu chuẩn phát triển bền vững (ESG).", "answer": true, "explain": "ĐÚNG. Minh bạch thông tin, dùng bao bì tái chế đạt chuẩn môi trường và trích lợi nhuận trồng rừng thể hiện rõ đạo đức kinh doanh gắn với CSR và ESG."}, {"label": "b", "text": "Việc Công ty M công bố minh bạch thành phần và giấy kiểm định chất lượng là hành vi trung thực, tôn trọng quyền lợi người tiêu dùng, góp phần xây dựng uy tín thương hiệu lâu dài.", "answer": true, "explain": "ĐÚNG. Minh bạch thành phần và kiểm định an toàn bảo vệ quyền được thông tin của khách hàng và tạo dựng niềm tin bền vững."}, {"label": "c", "text": "Hành vi sao chép bao bì, quảng cáo cắt ghép sai sự thật và tạo đánh giá ảo của các gian hàng đối thủ đã vi phạm nghiêm trọng đạo đức kinh doanh và quyền sở hữu trí tuệ.", "answer": true, "explain": "ĐÚNG. Nhái bao bì xâm phạm quyền sở hữu trí tuệ, còn quảng cáo cắt ghép và seeding 5 sao ảo là hành vi lừa dối, vi phạm nghiêm trọng đạo đức kinh doanh."}, {"label": "d", "text": "Khi mua sắm trực tuyến, người tiêu dùng chỉ cần căn cứ vào số lượng đánh giá 5 sao và lời quảng cáo hấp dẫn trên livestream để quyết định mua hàng mà không cần kiểm chứng thông tin.", "answer": false, "explain": "SAI. Đánh giá 5 sao và quảng cáo có thể bị làm giả; người tiêu dùng thông minh cần kiểm chứng nguồn gốc, gian hàng chính hãng và thông tin sản phẩm trước khi mua."}]}];
+
+// Bootstrap
+checkResumeBanner();
+renderPractice();
+</script>
+</body>
+</html>
